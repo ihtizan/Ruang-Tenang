@@ -3,302 +3,397 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Tenang — Refleksi, Syukur, Fokus & Islami</title>
+  <title>Ruang Tenang &amp; Refleksi Malam</title>
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <p class="date-label" id="currentDate">Jumat, 27 November 2026</p>
-      <h1>Ruang Tenang</h1>
-      <p class="subtitle">Jeda sejenak dari bisingnya hari. Pilih ruang yang kamu butuhkan.</p>
-    </header>
+  <div class="ambient-bg" aria-hidden="true"></div>
 
-    <nav class="tab-nav" aria-label="Pilih Ruang">
-      <button type="button" class="tab-btn active" data-tab="tab-refleksi">Refleksi Malam</button>
-      <button type="button" class="tab-btn" data-tab="tab-syukur">Toples Syukur</button>
-      <button type="button" class="tab-btn" data-tab="tab-fokus">Ruang Fokus</button>
-      <button type="button" class="tab-btn" data-tab="tab-islami">Ruang Islami</button>
-    </nav>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <p class="eyebrow">Mindful Journal &amp; Ruang Tenang</p>
+        <h1>Ruang Tenang &amp; Refleksi Malam</h1>
+      </div>
+      <nav class="tab-nav" aria-label="Navigasi Utama">
+        <button type="button" class="tab-btn active" data-tab="refleksi">Refleksi Malam</button>
+        <button type="button" class="tab-btn" data-tab="toples">Toples Syukur</button>
+        <button type="button" class="tab-btn" data-tab="fokus">Ruang Fokus &amp; Zikir</button>
+        <button type="button" class="tab-btn" data-tab="islami">Ruang Islami</button>
+        <button type="button" class="tab-btn" data-tab="curhat">Curhat &amp; Lepas Emosi</button>
+      </nav>
+    </div>
+  </header>
 
-    <!-- ==========================================
-         MODE 1: REFLEKSI MALAM (MINI-GAME & ADAB TIDUR)
-    =========================================== -->
+  <main class="container main-content">
+    <!-- TAB 1: REFLEKSI MALAM -->
     <section id="tab-refleksi" class="tab-panel active">
-      <div class="card night-sky-card">
-        <div class="sky-header">
-          <div class="sky-title-group">
-            <span class="badge">Mini-Game: Lentera Bintang</span>
-            <span class="calm-meter" id="calmMeter">Cahaya: 0 · Mode Santai</span>
+      <div class="grid-2">
+        <!-- Jeda Napas 4-4-6 -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Pernapasan</span>
+            <h2>Jeda Napas 4-4-6</h2>
           </div>
-          <button type="button" class="btn-icon" id="resetGameBtn">Ulangi malam</button>
-        </div>
-
-        <div class="sky-stage" id="skyStage">
-          <canvas id="nightCanvas"></canvas>
-          <div class="moon-glow"></div>
-          <p class="sky-caption" id="skyCaption">Ketuk bintang & lentera yang melayang pelan untuk mendengarkan nada tidur.</p>
-        </div>
-
-        <div class="release-form">
-          <input
-            type="text"
-            id="worryInput"
-            maxlength="60"
-            placeholder="Lepaskan satu pikiran berat ke langit malam..."
-          />
-          <button type="button" class="btn-primary" id="releaseWorryBtn">Lepaskan ✨</button>
-        </div>
-
-        <div class="sleep-audio-bar">
-          <span class="ambient-label">Suara Pengantar Tidur:</span>
-          <div class="ambient-buttons">
-            <button type="button" class="sleep-snd-btn active" data-sleep-sound="none">Hening</button>
-            <button type="button" class="sleep-snd-btn" data-sleep-sound="rain">Hujan Malam</button>
-            <button type="button" class="sleep-snd-btn" data-sleep-sound="ocean">Ombak Pelan</button>
-            <button type="button" class="sleep-snd-btn" data-sleep-sound="drone">Nada Hangat</button>
+          <p class="muted">Ikuti ritme napas perlahan sebelum beristirahat: tarik 4 detik, tahan 4 detik, hembuskan 6 detik.</p>
+          <div class="breath-stage">
+            <div id="breathCircle" class="breath-circle">Siap</div>
+            <div id="breathPhase" class="breath-phase">Tekan mulai untuk latihan napas</div>
+            <div id="breathTimer" class="breath-timer">0s</div>
           </div>
-        </div>
-      </div>
-
-      <!-- Panduan Tidur Nyenyak Sesuai Ajaran Islam -->
-      <div class="card sleep-guide-card">
-        <div class="prompt-header">
-          <span class="badge">Adab & Panduan Tidur Islami</span>
-          <button type="button" class="btn-icon" id="toggleSleepGuideBtn">Sembunyikan</button>
-        </div>
-        <div id="sleepGuideContent" class="sleep-steps-list">
-          <div class="sleep-step-item">
-            <span class="step-num">1</span>
-            <div>
-              <strong>Berwudu sebelum tidur</strong>
-              <p>Menyucikan diri membantu menenangkan hati dan mempersiapkan jiwa untuk beristirahat dengan bersih.</p>
-            </div>
+          <div class="btn-row">
+            <button type="button" id="startBreathBtn" class="btn-primary">Mulai Napas</button>
+            <button type="button" id="stopBreathBtn" class="btn-secondary">Hentikan</button>
           </div>
-          <div class="sleep-step-item">
-            <span class="step-num">2</span>
-            <div>
-              <strong>Membersihkan / mengibaskan tempat tidur</strong>
-              <p>Mengibaskan alas tidur sebelum merebahkan diri agar nyaman, bersih, dan terhindar dari gangguan.</p>
-            </div>
+        </article>
+
+        <!-- Pertanyaan Refleksi Stoik & Jurnal Privat -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Jurnal Malam</span>
+            <h2>Refleksi Stoik &amp; Jurnal Privat</h2>
           </div>
-          <div class="sleep-step-item">
-            <span class="step-num">3</span>
-            <div>
-              <strong>Membaca doa sebelum tidur & dzikir penenang</strong>
-              <p class="arabic-inline">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</p>
-              <p><em>Bismikallaahumma amuutu wa ahyaa</em> — "Dengan menyebut nama-Mu ya Allah, aku mati dan aku hidup."</p>
-            </div>
+          <p id="stoicPrompt" class="prompt-box">Apa yang berada di luar kendaliku hari ini, dan bagaimana aku bisa melepaskannya dengan ikhlas?</p>
+          <div class="btn-row" style="margin-bottom: 0.75rem;">
+            <button type="button" id="newPromptBtn" class="btn-secondary">Ganti Pertanyaan</button>
           </div>
-          <div class="sleep-step-item">
-            <span class="step-num">4</span>
-            <div>
-              <strong>Berbaring miring ke sisi kanan</strong>
-              <p>Posisi miring kanan dianjurkan sebagai adab tidur yang tenang dan nyaman bagi tubuh.</p>
-            </div>
+          <label for="journalInput" class="sr-only">Catatan Jurnal Malam</label>
+          <textarea id="journalInput" rows="4" placeholder="Tuliskan isi pikiran, rasa syukur, atau hal yang ingin kamu lepaskan malam ini..."></textarea>
+          <div class="btn-row">
+            <button type="button" id="saveJournalBtn" class="btn-primary">Simpan Jurnal</button>
+            <span id="journalStatus" class="muted"></span>
           </div>
-          <div class="sleep-step-item">
-            <span class="step-num">5</span>
-            <div>
-              <strong>Melepaskan urusan esok hari kepada Allah</strong>
-              <p>Menutup hari dengan istighfar, memaafkan orang lain, dan menyerahkan hasil ikhtiar kepada-Nya agar pikiran tidak terus berputar.</p>
-            </div>
+          <div id="journalList" class="journal-list"></div>
+        </article>
+
+        <!-- Mini-Game Lentera Bintang -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Mini-Game Tidur</span>
+            <h2>Lentera Bintang</h2>
           </div>
-        </div>
-      </div>
+          <p class="muted">Sentuh atau klik bintang di langit malam untuk menyalakan lentera dan mendengarkan nada <em>chime</em> lembut.</p>
+          <div class="game-meta">
+            <span>Lentera Menyala: <strong id="lanternCount">0</strong></span>
+            <button type="button" id="resetLanternBtn" class="btn-secondary btn-sm">Reset Langit</button>
+          </div>
+          <div id="lanternSky" class="lantern-sky" aria-label="Langit Lentera Bintang"></div>
+        </article>
 
-      <!-- Jeda Napas Tenang -->
-      <div class="card breath-section">
-        <div class="breath-wrapper">
-          <div class="breath-circle" id="breathCircle"></div>
-          <span class="breath-text" id="breathText">Siap bernapas?</span>
-        </div>
-        <p class="breath-guide">Pola 4-4-6: Tarik 4 detik, tahan 4 detik, embuskan perlahan 6 detik.</p>
-        <button type="button" class="btn-subtle" id="breathToggleBtn">Mulai Jeda Napas</button>
-      </div>
+        <!-- Suara Pengantar Tidur & Adab Tidur Islami -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Ketenangan Malam</span>
+            <h2>Suara Pengantar Tidur &amp; Adab Tidur</h2>
+          </div>
+          <p class="muted">Pilih suara ambient lembut untuk menemani waktu tenang sebelum tidur.</p>
+          <div class="sound-grid">
+            <button type="button" class="sound-btn" data-sound="rain">Hujan Malam</button>
+            <button type="button" class="sound-btn" data-sound="wave">Ombak Pelan</button>
+            <button type="button" class="sound-btn" data-sound="warm">Nada Hangat</button>
+            <button type="button" id="stopSleepSoundBtn" class="btn-secondary">Matikan Suara</button>
+          </div>
+          <p id="sleepSoundStatus" class="muted" style="margin-top: 0.6rem;">Suara pengantar tidur belum aktif.</p>
 
-      <!-- Panduan Refleksi Malam -->
-      <div class="card reflection-section">
-        <div class="prompt-header">
-          <span class="badge">Pertanyaan Refleksi</span>
-          <button type="button" class="btn-icon" id="nextPromptBtn">Ganti pertanyaan ↻</button>
-        </div>
-        <blockquote class="prompt-question" id="promptQuestion">
-          "Hal kecil apa yang patut aku syukuri hari ini?"
-        </blockquote>
-
-        <textarea
-          id="journalInput"
-          rows="4"
-          placeholder="Tuliskan apa saja yang ada di pikiranmu... Tidak ada yang menilai di sini."
-        ></textarea>
-
-        <div class="editor-footer">
-          <span class="privacy-note">Tersimpan privat hanya di perangkat ini</span>
-          <button type="button" class="btn-primary" id="saveEntryBtn">Simpan Refleksi</button>
-        </div>
-      </div>
-
-      <!-- Arsip Refleksi -->
-      <div class="history-section">
-        <div class="history-header">
-          <h2>Jejak Malam Sebelumnya</h2>
-          <button type="button" class="btn-text-danger" id="clearAllBtn">Hapus Semua</button>
-        </div>
-        <div id="entriesList" class="entries-list"></div>
+          <div class="adab-box">
+            <h3>Adab Tidur Islami</h3>
+            <ul class="clean-list">
+              <li>Berwudhu sebelum berbaring dan membersihkan tempat tidur.</li>
+              <li>Membaca doa sebelum tidur: <em>"Bismika Allahumma amutu wa ahya."</em></li>
+              <li>Bertasbih, bertahmid, dan bertakbir serta memaafkan sesama sebelum terlelap.</li>
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ==========================================
-         MODE 2: TOPLES SYUKUR
-    =========================================== -->
-    <section id="tab-syukur" class="tab-panel">
-      <div class="card jar-draw-section">
-        <span class="badge">Kotak Pengingat Diri</span>
-        <p class="jar-desc">Saat hati sedang suntuk atau lelah, ambil satu pengingat baik yang pernah kamu simpan.</p>
+    <!-- TAB 2: TOPLES SYUKUR -->
+    <section id="tab-toples" class="tab-panel">
+      <div class="grid-2">
+        <!-- Ambil Catatan Penenang Acak -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Ambil Catatan</span>
+            <h2>Toples Penenang</h2>
+          </div>
+          <div id="jarRandomDisplay" class="jar-display">
+            Tekan tombol di bawah untuk membuka satu catatan penenang.
+          </div>
+          <div class="btn-row">
+            <button type="button" id="pickJarNoteBtn" class="btn-primary">Ambil Satu Catatan Penenang</button>
+          </div>
+        </article>
 
-        <div class="drawn-note-box" id="drawnNoteBox">
-          <p class="drawn-note-text" id="drawnNoteText">Tekan tombol di bawah untuk membuka satu catatan penenang.</p>
-          <span class="drawn-note-date" id="drawnNoteDate"></span>
-        </div>
-
-        <button type="button" class="btn-primary" id="drawJarBtn">Ambil Satu Catatan Penenang</button>
+        <!-- Simpan ke Toples -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Simpan ke Toples</span>
+            <span id="jarCountLabel" class="muted">0 catatan tersimpan</span>
+          </div>
+          <label for="jarInput" class="sr-only">Tulis catatan syukur atau penyemangat</label>
+          <textarea id="jarInput" rows="4" placeholder="Tulis hal baik hari ini atau pesan penyemangat untuk dirimu di masa depan..."></textarea>
+          <div class="card-footer-row">
+            <span class="muted">Menjadi bekal saat hari terasa berat</span>
+            <div class="btn-row" style="margin-top: 0;">
+              <button type="button" id="viewJarNotesBtn" class="btn-secondary">Lihat Catatan</button>
+              <button type="button" id="addJarNoteBtn" class="btn-primary">+ Masukkan ke Toples</button>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <div class="card">
-        <div class="prompt-header">
-          <span class="badge">Simpan ke Toples</span>
-          <span class="jar-count" id="jarCount">3 catatan tersimpan</span>
+      <!-- Daftar Isi Toples Syukur -->
+      <article id="jarListCard" class="card" style="margin-top: 1.25rem;">
+        <div class="card-header">
+          <span class="badge">Isi Toples Syukur</span>
+          <button type="button" id="toggleJarListBtn" class="btn-secondary btn-sm">Sembunyikan Daftar</button>
         </div>
-        <textarea
-          id="jarInput"
-          rows="3"
-          placeholder="Tulis hal baik hari ini atau pesan penyemangat untuk dirimu di masa depan..."
-        ></textarea>
-        <div class="editor-footer">
-          <span class="privacy-note">Menjadi bekal saat hari terasa berat</span>
-          <button type="button" class="btn-subtle" id="addJarBtn">+ Masukkan ke Toples</button>
-        </div>
-      </div>
+        <div id="jarListContainer" class="jar-list-container"></div>
+      </article>
     </section>
 
-    <!-- ==========================================
-         MODE 3: RUANG FOKUS & ZIKIR / DOA PENENANG
-    =========================================== -->
+    <!-- TAB 3: RUANG FOKUS & ZIKIR -->
     <section id="tab-fokus" class="tab-panel">
-      <div class="card focus-section">
-        <div class="focus-goals" role="group" aria-label="Tujuan Sesi">
-          <button type="button" class="goal-chip active" data-goal="Baca / Belajar">Baca / Belajar</button>
-          <button type="button" class="goal-chip" data-goal="Zikir / Tilawah">Zikir / Tilawah</button>
-          <button type="button" class="goal-chip" data-goal="Jeda Tenang">Jeda Tenang</button>
-        </div>
-
-        <p class="focus-quote" id="focusQuote">"Fokus pada satu halaman atau satu baris kode di hadapanmu; pemahaman tumbuh dari ketenangan."</p>
-
-        <div class="timer-display" id="focusTimerDisplay">15:00</div>
-
-        <div class="duration-options">
-          <button type="button" class="dur-btn" data-minutes="5">5 mnt</button>
-          <button type="button" class="dur-btn active" data-minutes="15">15 mnt</button>
-          <button type="button" class="dur-btn" data-minutes="25">25 mnt</button>
-          <button type="button" class="dur-btn" data-minutes="45">45 mnt</button>
-        </div>
-
-        <div class="focus-controls">
-          <button type="button" class="btn-primary" id="focusStartBtn">Mulai Sesi</button>
-          <button type="button" class="btn-subtle" id="focusResetBtn">Reset</button>
-        </div>
-
-        <div class="ambient-bar">
-          <span class="ambient-label">Suara Latar Lembut:</span>
-          <div class="ambient-buttons">
-            <button type="button" class="amb-btn active" data-sound="none">Hening</button>
-            <button type="button" class="amb-btn" data-sound="rain">Hujan Rintik</button>
-            <button type="button" class="amb-btn" data-sound="wind">Angin Lembut</button>
+      <div class="grid-2">
+        <!-- Timer Fokus & Suara Latar -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Sesi Tenang</span>
+            <h2>Timer Fokus &amp; Suara Latar</h2>
           </div>
-        </div>
-      </div>
-
-      <!-- Kalimat Zikir, Tilawah & Doa Penenang Hati -->
-      <div class="card dhikr-card">
-        <div class="prompt-header">
-          <span class="badge" id="dhikrCategoryBadge">Zikir & Doa Penenang</span>
-          <button type="button" class="btn-icon" id="nextDhikrBtn">Ganti bacaan ↻</button>
-        </div>
-
-        <p class="dhikr-arabic" id="dhikrArabic">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</p>
-        <p class="dhikr-latin" id="dhikrLatin">Alaa bidzikrillaahi tathma'innul quluub.</p>
-        <p class="dhikr-meaning" id="dhikrMeaning">"Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram." (QS. Ar-Ra'd: 28)</p>
-
-        <div class="editor-footer">
-          <span class="jar-count" id="dhikrCountLabel">Hitungan bacaan: 0</span>
-          <div class="dhikr-actions">
-            <button type="button" class="btn-text-danger" id="resetDhikrCountBtn">Reset</button>
-            <button type="button" class="btn-subtle" id="countDhikrBtn">+ Hitung Bacaan</button>
+          <div class="preset-row">
+            <button type="button" class="btn-secondary btn-sm focus-preset" data-minutes="15">15 Menit</button>
+            <button type="button" class="btn-secondary btn-sm focus-preset" data-minutes="25">25 Menit</button>
+            <button type="button" class="btn-secondary btn-sm focus-preset" data-minutes="45">45 Menit</button>
           </div>
-        </div>
+          <div id="focusTimerDisplay" class="focus-timer">25:00</div>
+          <p id="focusQuote" class="muted" style="text-align: center; margin-bottom: 1rem;">"Kerjakan satu langkah kecil dengan penuh kesadaran."</p>
+          <div class="btn-row" style="justify-content: center;">
+            <button type="button" id="startFocusBtn" class="btn-primary">Mulai Timer</button>
+            <button type="button" id="pauseFocusBtn" class="btn-secondary">Jeda</button>
+            <button type="button" id="resetFocusBtn" class="btn-secondary">Reset</button>
+          </div>
+          <div class="sound-grid" style="margin-top: 1rem;">
+            <button type="button" class="sound-btn" data-sound="rain">Suara Hujan</button>
+            <button type="button" class="sound-btn" data-sound="wave">Suara Ombak</button>
+            <button type="button" id="stopFocusSoundBtn" class="btn-secondary">Hentikan Suara</button>
+          </div>
+        </article>
+
+        <!-- Zikir & Doa Penenang -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Penghitung Interaktif</span>
+            <h2>Zikir &amp; Doa Penenang</h2>
+          </div>
+          <div class="dhikr-selector">
+            <button type="button" class="dhikr-pill active" data-dhikr="Subhanallah" data-target="33" data-meaning="Maha Suci Allah — menenangkan hati dan menyucikan jiwa.">Subhanallah (33x)</button>
+            <button type="button" class="dhikr-pill" data-dhikr="Alhamdulillah" data-target="33" data-meaning="Segala puji bagi Allah — menumbuhkan rasa syukur.">Alhamdulillah (33x)</button>
+            <button type="button" class="dhikr-pill" data-dhikr="Allahu Akbar" data-target="33" data-meaning="Allah Maha Besar — menguatkan jiwa saat menghadapi ujian.">Allahu Akbar (33x)</button>
+            <button type="button" class="dhikr-pill" data-dhikr="Hasbunallah wa ni'mal wakil" data-target="7" data-meaning="Cukuplah Allah sebagai Penolong kami dan sebaik-baik Pelindung.">Hasbunallah (7x)</button>
+          </div>
+          <div class="dhikr-box">
+            <div id="dhikrTitle" class="dhikr-title">Subhanallah</div>
+            <p id="dhikrMeaning" class="muted">Maha Suci Allah — menenangkan hati dan menyucikan jiwa.</p>
+            <div id="dhikrCounter" class="dhikr-counter">0 / 33</div>
+          </div>
+          <div class="btn-row" style="justify-content: center;">
+            <button type="button" id="tapDhikrBtn" class="btn-primary">+ Hitung Zikir</button>
+            <button type="button" id="resetDhikrBtn" class="btn-secondary">Reset Hitungan</button>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ==========================================
-         MODE 4: RUANG ISLAMI (KISAH, GAME & KUIS)
-    =========================================== -->
+    <!-- TAB 4: RUANG ISLAMI -->
     <section id="tab-islami" class="tab-panel">
-      <!-- Kisah Teladan Acak -->
-      <div class="card story-card">
-        <div class="prompt-header">
-          <span class="badge">Kisah Teladan Islami</span>
-          <button type="button" class="btn-icon" id="randomStoryBtn">Ganti kisah acak ↻</button>
-        </div>
-        <h2 class="story-title" id="storyTitle">Memuat kisah...</h2>
-        <p class="story-body" id="storyBody"></p>
-        <div class="story-hikmah-box">
-          <strong>Hikmah:</strong> <span id="storyHikmah"></span>
-        </div>
+      <div class="grid-2">
+        <!-- Kisah Teladan Islami Acak -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Kisah Teladan</span>
+            <h2>Kisah Penenang Hati</h2>
+          </div>
+          <div id="storyBox" class="story-box"></div>
+          <div class="btn-row">
+            <button type="button" id="nextStoryBtn" class="btn-primary">Kisah Teladan Berikutnya</button>
+          </div>
+        </article>
+
+        <!-- Mini-Game Susun Kalimat Zikir -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Mini-Game Zikir</span>
+            <h2>Susun Kalimat Zikir</h2>
+          </div>
+          <p class="muted">Klik potongan kata di bawah untuk menyusun kalimat zikir dengan urutan yang tepat.</p>
+          <div id="wordBank" class="word-chip-group"></div>
+          <p class="muted" style="margin-top: 0.75rem; margin-bottom: 0.35rem;">Susunanmu:</p>
+          <div id="arrangedSentence" class="arranged-box">Belum ada kata yang dipilih.</div>
+          <p id="arrangeFeedback" class="feedback-text"></p>
+          <div class="btn-row">
+            <button type="button" id="checkArrangeBtn" class="btn-primary">Periksa Susunan</button>
+            <button type="button" id="clearArrangeBtn" class="btn-secondary">Ulangi</button>
+            <button type="button" id="nextArrangeBtn" class="btn-secondary">Soal Baru</button>
+          </div>
+        </article>
       </div>
 
-      <!-- Mini-Game Islamik: Susun Kalimat Penenang -->
-      <div class="card">
-        <div class="prompt-header">
-          <span class="badge">Mini-Game Islamik</span>
-          <span class="jar-count" id="wordGameRound">Ronde 1</span>
+      <!-- Kuis Islami Interaktif (10 Soal + Streak + Karakter + Histori) -->
+      <article class="card" style="margin-top: 1.25rem;">
+        <div class="card-header quiz-top-meta">
+          <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+            <span class="badge" id="quizPackBadge">Kuis Islami • Paket 1 (10 Soal)</span>
+            <span id="quizProgressLabel" class="muted">Soal 1 / 10</span>
+          </div>
+          <div class="quiz-stats">
+            <span id="quizStreakBadge" class="streak-pill">Streak: 0</span>
+            <span id="quizScoreLabel" class="muted">Skor: 0</span>
+          </div>
         </div>
-        <p class="jar-desc">Susun potongan kata berikut menjadi kalimat dzikir / nasihat yang tepat dengan mengetuknya berurutan.</p>
 
-        <div class="built-sentence-box" id="builtSentenceBox">
-          <span class="placeholder-hint" id="builtHint">Ketuk kata-kata di bawah ini...</span>
+        <div class="quiz-stage">
+          <!-- Karakter Ilustrasi dengan Ekspresi Dinamis -->
+          <div id="quizCharacterCard" class="quiz-character-box mood-neutral" aria-live="polite">
+            <svg id="quizCharacterSvg" class="quiz-character-svg" viewBox="0 0 120 120" role="img" aria-label="Karakter Kuis">
+              <circle id="charAura" cx="60" cy="60" r="50" fill="rgba(122, 162, 247, 0.14)" />
+              <!-- Peci / Kopiah Minimalis -->
+              <path d="M34 40 Q60 22 86 40 L82 48 L38 48 Z" fill="#7aa2f7" />
+              <!-- Wajah -->
+              <circle cx="60" cy="64" r="24" fill="#fde68a" stroke="#eab308" stroke-width="2" />
+              <!-- Mata Normal -->
+              <g id="charEyesNormal">
+                <circle cx="51" cy="61" r="3" fill="#0f172a" />
+                <circle cx="69" cy="61" r="3" fill="#0f172a" />
+              </g>
+              <!-- Mata Senang -->
+              <g id="charEyesHappy" style="display: none;">
+                <path d="M47 61 Q51 55 55 61" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M65 61 Q69 55 73 61" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+              <!-- Mata Salah / Bingung -->
+              <g id="charEyesSad" style="display: none;">
+                <path d="M47 57 L55 60" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M73 57 L65 60" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="51" cy="63" r="2.7" fill="#0f172a" />
+                <circle cx="69" cy="63" r="2.7" fill="#0f172a" />
+              </g>
+              <!-- Mulut -->
+              <path id="charMouth" d="M52 72 Q60 76 68 72" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+              <!-- Bintang Kilau Saat Senang / Semua Benar -->
+              <g id="charSparkles" style="display: none;">
+                <polygon points="22,28 24,33 29,35 24,37 22,42 20,37 15,35 20,33" fill="#fde047" />
+                <polygon points="98,26 100,31 105,33 100,35 98,40 96,35 91,33 96,31" fill="#6ee7b7" />
+                <circle cx="60" cy="18" r="3" fill="#fde047" />
+              </g>
+            </svg>
+            <div id="charMoodLabel" class="char-mood-label">Siap Menjawab</div>
+          </div>
+
+          <div class="quiz-question-area">
+            <h2 id="quizQuestion" style="margin-bottom: 0.85rem;">Memuat pertanyaan...</h2>
+            <div id="quizOptions" class="quiz-options"></div>
+            <p id="quizFeedback" class="feedback-text"></p>
+            <div class="btn-row" style="margin-top: 0.75rem;">
+              <button type="button" id="nextQuizBtn" class="btn-primary">Pertanyaan Berikutnya</button>
+              <button type="button" id="newQuizSetBtn" class="btn-secondary btn-sm">Ganti Paket Soal</button>
+            </div>
+          </div>
         </div>
 
-        <div class="word-bank" id="wordBank"></div>
-
-        <p class="game-feedback" id="wordGameFeedback"></p>
-
-        <div class="editor-footer">
-          <button type="button" class="btn-subtle" id="resetWordGameBtn">Ulangi Susunan</button>
-          <button type="button" class="btn-primary" id="nextWordGameBtn">Susunan Berikutnya →</button>
+        <!-- Histori Kuis Islami -->
+        <div class="quiz-history-section">
+          <div class="card-header" style="margin-bottom: 0.5rem;">
+            <h3>Histori Jawaban Kuis</h3>
+            <button type="button" id="clearQuizHistoryBtn" class="btn-secondary btn-sm">Hapus Histori</button>
+          </div>
+          <div id="quizHistoryList" class="quiz-history-list"></div>
         </div>
-      </div>
+      </article>
+    </section>
 
-      <!-- Kuis Islamik -->
-      <div class="card">
-        <div class="prompt-header">
-          <span class="badge">Kuis Islamik</span>
-          <span class="jar-count" id="quizScoreText">Skor: 0</span>
-        </div>
-        <p class="quiz-question" id="quizQuestion">Pertanyaan kuis...</p>
-        <div class="quiz-options" id="quizOptions"></div>
-        <p class="quiz-explanation" id="quizExplanation"></p>
-        <div class="editor-footer">
-          <span class="privacy-note" id="quizProgressText">Soal 1</span>
-          <button type="button" class="btn-primary" id="nextQuizBtn">Soal Berikutnya →</button>
-        </div>
+    <!-- TAB 5: CURHAT & LEPAS EMOSI -->
+    <section id="tab-curhat" class="tab-panel">
+      <div class="grid-2">
+        <!-- Tempat Curhat + Balasan Penenang Hati -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Ruang Curhat</span>
+            <h2>Ceritakan Isi Hatimu</h2>
+          </div>
+          <p class="muted">Tulis apa pun yang sedang mengganjal, bikin capek, atau bikin sedih. Kamu akan mendapat balasan yang menenangkan.</p>
+          <label for="curhatInput" class="sr-only">Tulis curhatanmu</label>
+          <textarea id="curhatInput" rows="4" placeholder="Hari ini aku merasa..."></textarea>
+          <div class="btn-row">
+            <button type="button" id="sendCurhatBtn" class="btn-primary">Kirim Curhatan</button>
+            <button type="button" id="clearCurhatHistoryBtn" class="btn-secondary btn-sm">Hapus Riwayat</button>
+          </div>
+
+          <div id="curhatReplyBox" class="curhat-reply-box" aria-live="polite">
+            <span class="reply-label">Balasan Hangat Untukmu</span>
+            <p id="curhatReplyText">Aku di sini mendengarkan. Tarik napas pelan-pelan, ceritakan saja apa yang sedang kamu rasakan.</p>
+          </div>
+
+          <div id="curhatHistoryList" class="curhat-history"></div>
+        </article>
+
+        <!-- Mini-Game Lepas Emosi 1: Tulis & Hancurkan -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Lepas Emosi</span>
+            <h2>Tulis &amp; Hancurkan Beban</h2>
+          </div>
+          <p class="muted">Ketik hal yang bikin kesal atau penat, lalu tekan <strong>Hancurkan Tulisan</strong> agar meledak jadi serpihan.</p>
+          <label for="smashTextInput" class="sr-only">Tulis hal yang ingin dihancurkan</label>
+          <input type="text" id="smashTextInput" class="text-input" placeholder="Ketik emosi atau beban yang ingin dilepaskan..." />
+          <div class="btn-row">
+            <button type="button" id="smashBtn" class="btn-danger-action">Hancurkan Tulisan</button>
+            <span class="muted">Dihancurkan: <strong id="smashCount">0</strong></span>
+          </div>
+          <div id="smashArena" class="smash-arena" aria-label="Arena Menghancurkan Tulisan">
+            <div id="smashDisplayText" class="smash-display-text">Siap dilepaskan</div>
+          </div>
+        </article>
+
+        <!-- Mini-Game Lepas Emosi 2: Pecahkan Gelembung Resah -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Lepas Emosi</span>
+            <h2>Pecahkan Gelembung Resah</h2>
+          </div>
+          <p class="muted">Klik gelembung yang muncul untuk melepaskan rasa kesal, cemas, atau lelah satu per satu.</p>
+          <div class="game-meta">
+            <span>Gelembung Pecah: <strong id="popCount">0</strong></span>
+            <button type="button" id="spawnBubblesBtn" class="btn-secondary btn-sm">Tambah Gelembung</button>
+          </div>
+          <div id="bubbleArena" class="bubble-arena" aria-label="Arena Gelembung Resah"></div>
+        </article>
+
+        <!-- Mini-Game Relaksasi: Riak Air Tenang -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Mini-Game Relaksasi</span>
+            <h2>Riak Air Tenang</h2>
+          </div>
+          <p class="muted">Klik atau sentuh permukaan air untuk menciptakan riak tenang dan nada lembut yang menenangkan pikiran.</p>
+          <div class="game-meta">
+            <span>Riak Tercipta: <strong id="rippleCount">0</strong></span>
+            <button type="button" id="clearRippleBtn" class="btn-secondary btn-sm">Tenangkan Air</button>
+          </div>
+          <div id="ripplePond" class="ripple-pond" aria-label="Kolam Riak Air Tenang">
+            <span class="pond-hint">Sentuh bagian mana saja di kolam ini</span>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ruang Tenang &amp; Refleksi Malam — Dibuat untuk ketenangan, refleksi, dan pengingat kebaikan.</p>
+    </div>
+  </footer>
+
   <script src="script.js"></script>
 </body>
-</html>in
+</html>
