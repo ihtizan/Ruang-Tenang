@@ -9,6 +9,7 @@
   --border: rgba(255, 255, 255, 0.1);
   --success: #6ee7b7;
   --danger: #fca5a5;
+  --gold: #fde047;
 }
 
 * {
@@ -38,7 +39,7 @@ body {
 }
 
 .container {
-  width: min(1140px, 92%);
+  width: min(1160px, 92%);
   margin: 0 auto;
 }
 
@@ -92,10 +93,10 @@ h3 {
   background: var(--bg-soft);
   color: var(--text-muted);
   border: 1px solid var(--border);
-  padding: 0.5rem 0.85rem;
+  padding: 0.48rem 0.82rem;
   border-radius: 999px;
   cursor: pointer;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   transition: all 0.2s ease;
 }
 
@@ -135,12 +136,62 @@ h3 {
   border-radius: 16px;
   padding: 1.35rem;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
 .card.highlight-card {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px rgba(122, 162, 247, 0.35), 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* Animasi Saat Melampaui Best Skor */
+.game-card.new-record-glow {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.45), 0 0 28px rgba(253, 224, 71, 0.28);
+  animation: recordCardPulse 0.75s ease;
+}
+
+@keyframes recordCardPulse {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+
+.record-banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #f59e0b, #fde047, #f59e0b);
+  color: #111827;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(253, 224, 71, 0.55);
+  z-index: 8;
+  pointer-events: none;
+  animation: recordBannerPop 1.35s ease forwards;
+}
+
+@keyframes recordBannerPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.08);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -3px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -12px) scale(0.95);
+  }
 }
 
 .card-header {
@@ -223,6 +274,12 @@ textarea:focus,
   justify-content: space-between;
 }
 
+.btn-group-inline {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
 button {
   font-family: inherit;
   cursor: pointer;
@@ -236,11 +293,15 @@ button {
   border-radius: 10px;
   font-weight: 600;
   font-size: 0.9rem;
-  transition: background 0.2s ease;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
 }
 
 .btn-secondary {
@@ -356,39 +417,275 @@ button {
   background: rgba(252, 165, 165, 0.12);
 }
 
+/* Papan Skor Mini-Game */
+.scoreboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+}
+
+.score-tile {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+}
+
+.score-tile-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.score-tile-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.best-tag {
+  color: var(--gold);
+}
+
 .game-meta {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.65rem;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
+/* Overlay Start & Kalah di Semua Game */
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 13, 28, 0.86);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  gap: 0.5rem;
+  z-index: 6;
+}
+
+.game-overlay.hidden {
+  display: none;
+}
+
+.lose-title {
+  color: var(--danger);
+}
+
+/* Game 1: Tangkap Bintang Jatuh */
 .lantern-sky {
   position: relative;
-  height: 190px;
+  height: 220px;
   border-radius: 12px;
-  background: linear-gradient(180deg, #090e1d 0%, #131f3d 100%);
+  background:
+    radial-gradient(circle at 20% 15%, rgba(122, 162, 247, 0.16), transparent 45%),
+    linear-gradient(180deg, #070b17 0%, #101b36 65%, #18294d 100%);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+
+.falling-star {
+  position: absolute;
+  top: -24px;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #fde68a;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.85), 0 0 20px rgba(122, 162, 247, 0.5);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.catcher-lantern {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.65rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.75));
+  pointer-events: none;
+}
+
+.catch-spark {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fde68a;
+  pointer-events: none;
+  animation: sparkFade 0.65s ease-out forwards;
+}
+
+@keyframes sparkFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 26px)) scale(1.25);
+  }
+}
+
+/* Game 2: Lompat Awan Malam + Animasi Menabrak */
+.cloud-arena {
+  position: relative;
+  height: 220px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #090e20 0%, #142242 75%, #1d315c 100%);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cloud-arena.crash-flash {
+  animation: arenaCrashFlash 0.35s ease;
+}
+
+@keyframes arenaCrashFlash {
+  0%, 100% { box-shadow: inset 0 0 0 rgba(248, 113, 113, 0); }
+  50% { box-shadow: inset 0 0 36px rgba(248, 113, 113, 0.65); }
+}
+
+.cloud-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22px;
+  background: rgba(122, 162, 247, 0.14);
+  border-top: 1px solid rgba(122, 162, 247, 0.3);
+}
+
+.cloud-runner {
+  position: absolute;
+  left: 46px;
+  bottom: 22px;
+  font-size: 1.65rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.65));
+  pointer-events: none;
+}
+
+.cloud-runner.runner-hit {
+  animation: runnerRecoil 0.42s ease;
+}
+
+@keyframes runnerRecoil {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); filter: drop-shadow(0 0 14px rgba(248, 113, 113, 0.95)); }
+  25% { transform: translate(-10px, -10px) rotate(-18deg) scale(1.15); }
+  50% { transform: translate(6px, -4px) rotate(14deg) scale(0.95); }
+  75% { transform: translate(-5px, 0) rotate(-8deg) scale(1.05); }
+  100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+}
+
+.crash-burst {
+  position: absolute;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #fecaca;
+  text-shadow: 0 2px 8px rgba(239, 68, 68, 0.8);
+  pointer-events: none;
+  animation: crashPopup 0.7s ease-out forwards;
+}
+
+@keyframes crashPopup {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 28px)) scale(1.2);
+  }
+}
+
+.storm-cloud {
+  position: absolute;
+  bottom: 22px;
+  font-size: 1.55rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+/* Game 3: Kunang-Kunang Taman Malam */
+.firefly-arena {
+  position: relative;
+  height: 220px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 70% 25%, rgba(110, 231, 183, 0.1), transparent 45%),
+    linear-gradient(180deg, #06101a 0%, #0b1d2b 100%);
   border: 1px solid var(--border);
   overflow: hidden;
 }
 
-.star-btn {
+.firefly-bug {
   position: absolute;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
   border: none;
-  background: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  background: transparent;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 999px;
+  filter: drop-shadow(0 0 10px rgba(163, 230, 53, 0.85));
   transform: translate(-50%, -50%);
-  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.12s ease;
 }
 
-.star-btn.lit {
-  background: #fde68a;
-  box-shadow: 0 0 16px #fbbf24, 0 0 28px rgba(251, 191, 36, 0.65);
-  transform: translate(-50%, -50%) scale(1.15);
+.firefly-bug:hover {
+  transform: translate(-50%, -50%) scale(1.22);
+}
+
+/* Game 4: Pola Konstelasi Malam */
+.constellation-wrap {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.constellation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin-top: 0.2rem;
+}
+
+.constellation-node {
+  min-height: 76px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.constellation-node:hover {
+  border-color: var(--accent);
+}
+
+.constellation-node.active-glow {
+  background: rgba(253, 224, 71, 0.28);
+  border-color: #fde047;
+  color: #fef08a;
+  box-shadow: 0 0 18px rgba(253, 224, 71, 0.45);
+  transform: scale(1.03);
 }
 
 .sound-grid {

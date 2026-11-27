@@ -21,6 +21,7 @@
         <button type="button" class="tab-btn" data-tab="fokus">Ruang Fokus &amp; Zikir</button>
         <button type="button" class="tab-btn" data-tab="islami">Ruang Islami</button>
         <button type="button" class="tab-btn" data-tab="curhat">Curhat &amp; Lepas Emosi</button>
+        <button type="button" class="tab-btn" data-tab="minigame">Ruang Mini-Game</button>
       </nav>
     </div>
   </header>
@@ -66,20 +67,6 @@
           <div id="journalList" class="journal-list"></div>
         </article>
 
-        <!-- Mini-Game Lentera Bintang -->
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Mini-Game Tidur</span>
-            <h2>Lentera Bintang</h2>
-          </div>
-          <p class="muted">Sentuh atau klik bintang di langit malam untuk menyalakan lentera dan mendengarkan nada <em>chime</em> lembut.</p>
-          <div class="game-meta">
-            <span>Lentera Menyala: <strong id="lanternCount">0</strong></span>
-            <button type="button" id="resetLanternBtn" class="btn-secondary btn-sm">Reset Langit</button>
-          </div>
-          <div id="lanternSky" class="lantern-sky" aria-label="Langit Lentera Bintang"></div>
-        </article>
-
         <!-- Suara Pengantar Tidur & Adab Tidur Islami -->
         <article class="card">
           <div class="card-header">
@@ -104,13 +91,24 @@
             </ul>
           </div>
         </article>
+
+        <!-- Pintasan ke Ruang Mini-Game -->
+        <article class="card">
+          <div class="card-header">
+            <span class="badge">Zona Interaktif</span>
+            <h2>Ruang Mini-Game</h2>
+          </div>
+          <p class="muted">Semua mini-game (Tangkap Bintang Jatuh, Lompat Awan Malam, Kunang-Kunang Taman Malam, dan Pola Konstelasi Malam) lengkap dengan papan skor dan animasi rekor baru ada di tab khusus.</p>
+          <div class="btn-row">
+            <button type="button" id="goToMiniGameTabBtn" class="btn-primary">Buka Ruang Mini-Game</button>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- TAB 2: TOPLES SYUKUR -->
     <section id="tab-toples" class="tab-panel">
       <div class="grid-2">
-        <!-- Ambil Catatan Penenang Acak -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Ambil Catatan</span>
@@ -124,7 +122,6 @@
           </div>
         </article>
 
-        <!-- Simpan ke Toples -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Simpan ke Toples</span>
@@ -142,7 +139,6 @@
         </article>
       </div>
 
-      <!-- Daftar Isi Toples Syukur -->
       <article id="jarListCard" class="card" style="margin-top: 1.25rem;">
         <div class="card-header">
           <span class="badge">Isi Toples Syukur</span>
@@ -155,7 +151,6 @@
     <!-- TAB 3: RUANG FOKUS & ZIKIR -->
     <section id="tab-fokus" class="tab-panel">
       <div class="grid-2">
-        <!-- Timer Fokus & Suara Latar -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Sesi Tenang</span>
@@ -180,7 +175,6 @@
           </div>
         </article>
 
-        <!-- Zikir & Doa Penenang -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Penghitung Interaktif</span>
@@ -208,7 +202,6 @@
     <!-- TAB 4: RUANG ISLAMI -->
     <section id="tab-islami" class="tab-panel">
       <div class="grid-2">
-        <!-- Kisah Teladan Islami Acak -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Kisah Teladan</span>
@@ -220,7 +213,6 @@
           </div>
         </article>
 
-        <!-- Mini-Game Susun Kalimat Zikir -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Mini-Game Zikir</span>
@@ -239,7 +231,6 @@
         </article>
       </div>
 
-      <!-- Kuis Islami Interaktif (10 Soal + Streak + Karakter + Histori) -->
       <article class="card" style="margin-top: 1.25rem;">
         <div class="card-header quiz-top-meta">
           <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
@@ -253,34 +244,26 @@
         </div>
 
         <div class="quiz-stage">
-          <!-- Karakter Ilustrasi dengan Ekspresi Dinamis -->
           <div id="quizCharacterCard" class="quiz-character-box mood-neutral" aria-live="polite">
             <svg id="quizCharacterSvg" class="quiz-character-svg" viewBox="0 0 120 120" role="img" aria-label="Karakter Kuis">
               <circle id="charAura" cx="60" cy="60" r="50" fill="rgba(122, 162, 247, 0.14)" />
-              <!-- Peci / Kopiah Minimalis -->
               <path d="M34 40 Q60 22 86 40 L82 48 L38 48 Z" fill="#7aa2f7" />
-              <!-- Wajah -->
               <circle cx="60" cy="64" r="24" fill="#fde68a" stroke="#eab308" stroke-width="2" />
-              <!-- Mata Normal -->
               <g id="charEyesNormal">
                 <circle cx="51" cy="61" r="3" fill="#0f172a" />
                 <circle cx="69" cy="61" r="3" fill="#0f172a" />
               </g>
-              <!-- Mata Senang -->
               <g id="charEyesHappy" style="display: none;">
                 <path d="M47 61 Q51 55 55 61" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
                 <path d="M65 61 Q69 55 73 61" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
               </g>
-              <!-- Mata Salah / Bingung -->
               <g id="charEyesSad" style="display: none;">
                 <path d="M47 57 L55 60" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
                 <path d="M73 57 L65 60" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
                 <circle cx="51" cy="63" r="2.7" fill="#0f172a" />
                 <circle cx="69" cy="63" r="2.7" fill="#0f172a" />
               </g>
-              <!-- Mulut -->
               <path id="charMouth" d="M52 72 Q60 76 68 72" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
-              <!-- Bintang Kilau Saat Senang / Semua Benar -->
               <g id="charSparkles" style="display: none;">
                 <polygon points="22,28 24,33 29,35 24,37 22,42 20,37 15,35 20,33" fill="#fde047" />
                 <polygon points="98,26 100,31 105,33 100,35 98,40 96,35 91,33 96,31" fill="#6ee7b7" />
@@ -301,7 +284,6 @@
           </div>
         </div>
 
-        <!-- Histori Kuis Islami -->
         <div class="quiz-history-section">
           <div class="card-header" style="margin-bottom: 0.5rem;">
             <h3>Histori Jawaban Kuis</h3>
@@ -315,7 +297,6 @@
     <!-- TAB 5: CURHAT & LEPAS EMOSI -->
     <section id="tab-curhat" class="tab-panel">
       <div class="grid-2">
-        <!-- Tempat Curhat + Balasan Penenang Hati -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Ruang Curhat</span>
@@ -337,7 +318,6 @@
           <div id="curhatHistoryList" class="curhat-history"></div>
         </article>
 
-        <!-- Mini-Game Lepas Emosi 1: Tulis & Hancurkan -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Lepas Emosi</span>
@@ -355,7 +335,6 @@
           </div>
         </article>
 
-        <!-- Mini-Game Lepas Emosi 2: Pecahkan Gelembung Resah -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Lepas Emosi</span>
@@ -369,7 +348,6 @@
           <div id="bubbleArena" class="bubble-arena" aria-label="Arena Gelembung Resah"></div>
         </article>
 
-        <!-- Mini-Game Relaksasi: Riak Air Tenang -->
         <article class="card">
           <div class="card-header">
             <span class="badge">Mini-Game Relaksasi</span>
@@ -383,6 +361,178 @@
           <div id="ripplePond" class="ripple-pond" aria-label="Kolam Riak Air Tenang">
             <span class="pond-hint">Sentuh bagian mana saja di kolam ini</span>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 6: RUANG MINI-GAME -->
+    <section id="tab-minigame" class="tab-panel">
+      <!-- Papan Skor Utama Semua Mini-Game -->
+      <article class="card scoreboard-card">
+        <div class="card-header">
+          <div>
+            <span class="badge">Papan Skor Mini-Game</span>
+            <h2 style="margin-top: 0.25rem;">Rekor &amp; Skor Tertinggi</h2>
+          </div>
+          <button type="button" id="resetAllScoresBtn" class="btn-secondary btn-sm">Reset Semua Best Skor</button>
+        </div>
+        <div class="scoreboard-grid">
+          <div class="score-tile">
+            <div class="score-tile-title">Tangkap Bintang Jatuh</div>
+            <div class="score-tile-values">
+              <span>Skor: <strong id="boardLanternCur">0</strong></span>
+              <span class="best-tag">Best: <strong id="boardLanternBest">0</strong></span>
+            </div>
+          </div>
+          <div class="score-tile">
+            <div class="score-tile-title">Lompat Awan Malam</div>
+            <div class="score-tile-values">
+              <span>Skor: <strong id="boardCloudCur">0</strong></span>
+              <span class="best-tag">Best: <strong id="boardCloudBest">0</strong></span>
+            </div>
+          </div>
+          <div class="score-tile">
+            <div class="score-tile-title">Kunang-Kunang Taman</div>
+            <div class="score-tile-values">
+              <span>Skor: <strong id="boardFireflyCur">0</strong></span>
+              <span class="best-tag">Best: <strong id="boardFireflyBest">0</strong></span>
+            </div>
+          </div>
+          <div class="score-tile">
+            <div class="score-tile-title">Pola Konstelasi</div>
+            <div class="score-tile-values">
+              <span>Skor: <strong id="boardConstCur">0</strong></span>
+              <span class="best-tag">Best: <strong id="boardConstBest">0</strong></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        <!-- GAME 1 (TIDUR): TANGKAP BINTANG JATUH -->
+        <article class="card game-card" id="cardLanternGame">
+          <div class="card-header">
+            <span class="badge">Mini-Game Tidur</span>
+            <h2>Tangkap Bintang Jatuh</h2>
+          </div>
+          <p class="muted">Geser lentera (mouse/jari atau panah <strong>← / →</strong>) untuk menangkap bintang jatuh. Terlewat 5 bintang = ronde berakhir.</p>
+          <div class="game-meta">
+            <span>Skor: <strong id="lanternCount">0</strong> • Miss: <strong id="lanternMiss">0</strong>/5</span>
+            <div class="btn-group-inline">
+              <button type="button" id="moveLeftBtn" class="btn-secondary btn-sm" aria-label="Geser Kiri">←</button>
+              <button type="button" id="moveRightBtn" class="btn-secondary btn-sm" aria-label="Geser Kanan">→</button>
+              <button type="button" id="finishLanternBtn" class="btn-secondary btn-sm">Selesai</button>
+            </div>
+          </div>
+          <div id="lanternSky" class="lantern-sky" aria-label="Arena Tangkap Bintang Jatuh">
+            <div id="catcherLantern" class="catcher-lantern">🏮</div>
+
+            <div id="lanternStartOverlay" class="game-overlay">
+              <h3>Tangkap Bintang Jatuh</h3>
+              <p class="muted">Tangkap bintang jatuh sebanyak mungkin sebelum 5 bintang terlewat.</p>
+              <button type="button" id="startLanternBtn" class="btn-primary">Start Game</button>
+            </div>
+
+            <div id="lanternOverOverlay" class="game-overlay hidden">
+              <h3>Ronde Selesai</h3>
+              <p class="muted">Skor Akhir: <strong id="lanternFinalScore">0</strong> • Best: <strong id="lanternOverBest">0</strong></p>
+              <button type="button" id="restartLanternBtn" class="btn-primary">Main Lagi</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- GAME 2: LOMPAT AWAN MALAM -->
+        <article class="card game-card" id="cardCloudGame">
+          <div class="card-header">
+            <span class="badge">Refleks Santai</span>
+            <h2>Lompat Awan Malam</h2>
+          </div>
+          <p class="muted">Klik arena, tekan <strong>Spasi</strong>, atau tombol <strong>Lompat</strong> untuk melewati awan. Tabrak 3x = Kalah.</p>
+          <div class="game-meta">
+            <span>Skor: <strong id="cloudScore">0</strong> • Tabrakan: <strong id="cloudHits">0</strong>/3</span>
+            <div class="btn-group-inline">
+              <button type="button" id="jumpCloudBtn" class="btn-primary btn-sm">Lompat</button>
+              <button type="button" id="resetCloudBtn" class="btn-secondary btn-sm">Ulang</button>
+            </div>
+          </div>
+          <div id="cloudArena" class="cloud-arena" aria-label="Arena Lompat Awan Malam">
+            <div id="cloudRunner" class="cloud-runner">🌕</div>
+
+            <div id="cloudStartOverlay" class="game-overlay">
+              <h3>Lompat Awan Malam</h3>
+              <p class="muted">Lompati awan malam yang meluncur ke arahmu. 3 kali tabrakan = Kalah.</p>
+              <button type="button" id="startCloudBtn" class="btn-primary">Start Game</button>
+            </div>
+
+            <div id="cloudOverOverlay" class="game-overlay hidden">
+              <h3 class="lose-title">Kamu Kalah!</h3>
+              <p class="muted">Skor Akhir: <strong id="cloudFinalScore">0</strong> • Best: <strong id="cloudOverBest">0</strong></p>
+              <button type="button" id="restartCloudBtn" class="btn-primary">Main Lagi</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- GAME 3: KUNANG-KUNANG TAMAN MALAM -->
+        <article class="card game-card" id="cardFireflyGame">
+          <div class="card-header">
+            <span class="badge">Tangkap Target</span>
+            <h2>Kunang-Kunang Taman Malam</h2>
+          </div>
+          <p class="muted">Kejar dan klik/sentuh kunang-kunang sebelum waktunya habis (25 detik per ronde).</p>
+          <div class="game-meta">
+            <span>Skor: <strong id="fireflyScore">0</strong> • Waktu: <strong id="fireflyTimeLeft">25</strong>s</span>
+            <button type="button" id="boostFireflyBtn" class="btn-secondary btn-sm">Ramaikan</button>
+          </div>
+          <div id="fireflyArena" class="firefly-arena" aria-label="Arena Kunang-Kunang">
+            <div id="fireflyStartOverlay" class="game-overlay">
+              <h3>Kunang-Kunang Taman Malam</h3>
+              <p class="muted">Kumpulkan cahaya kunang-kunang sebanyak mungkin dalam 25 detik.</p>
+              <button type="button" id="startFireflyBtn" class="btn-primary">Start Game</button>
+            </div>
+
+            <div id="fireflyOverOverlay" class="game-overlay hidden">
+              <h3>Waktu Habis!</h3>
+              <p class="muted">Skor Akhir: <strong id="fireflyFinalScore">0</strong> • Best: <strong id="fireflyOverBest">0</strong></p>
+              <button type="button" id="restartFireflyBtn" class="btn-primary">Main Lagi</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- GAME 4: POLA KONSTELASI MALAM -->
+        <article class="card game-card" id="cardConstellationGame">
+          <div class="card-header">
+            <span class="badge">Ingatan &amp; Ritme</span>
+            <h2>Pola Konstelasi Malam</h2>
+          </div>
+          <p class="muted">Perhatikan urutan cahaya pada 4 titik konstelasi, lalu tekan titik yang sama sesuai urutannya.</p>
+          <div class="game-meta">
+            <span>Ronde: <strong id="constellationRound">1</strong> • Skor: <strong id="constellationScore">0</strong></span>
+            <div class="btn-group-inline">
+              <button type="button" id="replayPatternBtn" class="btn-secondary btn-sm">Putar Pola</button>
+              <button type="button" id="endConstellationBtn" class="btn-secondary btn-sm">Akhiri</button>
+            </div>
+          </div>
+          <div class="constellation-wrap">
+            <div id="constellationGrid" class="constellation-grid" aria-label="Papan Konstelasi">
+              <button type="button" class="constellation-node" data-node="0">✦ Utara</button>
+              <button type="button" class="constellation-node" data-node="1">✧ Timur</button>
+              <button type="button" class="constellation-node" data-node="2">✩ Selatan</button>
+              <button type="button" class="constellation-node" data-node="3">✺ Barat</button>
+            </div>
+
+            <div id="constellationStartOverlay" class="game-overlay">
+              <h3>Pola Konstelasi Malam</h3>
+              <p class="muted">Hafalkan urutan titik cahaya lalu ulangi dengan tepat untuk naik ronde.</p>
+              <button type="button" id="startConstellationBtn" class="btn-primary">Start Game</button>
+            </div>
+
+            <div id="constellationOverOverlay" class="game-overlay hidden">
+              <h3 class="lose-title">Ronde Berakhir</h3>
+              <p class="muted">Skor Akhir: <strong id="constellationFinalScore">0</strong> • Best: <strong id="constellationOverBest">0</strong></p>
+              <button type="button" id="restartConstellationBtn" class="btn-primary">Main Lagi</button>
+            </div>
+          </div>
+          <p id="constellationStatus" class="feedback-text"></p>
         </article>
       </div>
     </section>
