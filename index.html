@@ -3,548 +3,1532 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Tenang &amp; Refleksi Malam</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Ruang Tenang • Night Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #070814;
+      --bg-surface: rgba(20, 23, 46, 0.65);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --accent-purple: #a855f7;
+      --accent-cyan: #22d3ee;
+      --accent-pink: #f472b6;
+      --accent-mint: #34d399;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --grad-aurora: linear-gradient(135deg, #a855f7, #ec4899, #22d3ee);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Live Night Sky Canvas Background */
+    #night-sky-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Aurora Ambient Blobs */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.35;
+      animation: floatBlob 14s infinite alternate ease-in-out;
+    }
+    .blob-1 { width: 420px; height: 420px; background: #7e22ce; top: -10%; left: -5%; }
+    .blob-2 { width: 380px; height: 380px; background: #0891b2; bottom: -10%; right: -5%; animation-delay: -5s; }
+    .blob-3 { width: 300px; height: 300px; background: #db2777; top: 45%; left: 45%; animation-delay: -9s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -45px) scale(1.12); }
+    }
+
+    /* Utility Classes */
+    .hidden { display: none !important; }
+    .glass-card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-primary {
+      background: var(--grad-aurora);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease infinite;
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.45);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ================= LOGIN SCREEN ================= */
+    #login-screen {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 30px;
+      text-align: center;
+      position: relative;
+      margin-top: 32px;
+    }
+
+    /* Circular Logo Top Center */
+    .logo-circle-wrapper {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: -84px auto 18px;
+      padding: 4px;
+      background: var(--grad-aurora);
+      box-shadow: 0 0 35px rgba(168, 85, 247, 0.65);
+      animation: pulseGlow 3.5s infinite ease-in-out;
+    }
+    .logo-circle-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #0d1025;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(168, 85, 247, 0.55); transform: translateY(0); }
+      50% { box-shadow: 0 0 42px rgba(34, 211, 238, 0.75); transform: translateY(-4px); }
+    }
+
+    .login-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px;
+      border-radius: 14px;
+      margin: 20px 0 18px;
+    }
+    .login-tab {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .login-tab.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 14px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .input-field {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 13px;
+      border: 1px solid var(--border-glass);
+      background: rgba(10, 12, 28, 0.75);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-field:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .google-btn {
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      margin-bottom: 12px;
+    }
+    .google-btn:hover { transform: translateY(-2px); }
+
+    /* ================= WELCOME OVERLAY (LIVING CHARACTER) ================= */
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(7, 8, 20, 0.88);
+      backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .welcome-card {
+      max-width: 480px;
+      width: 100%;
+      padding: 36px 28px;
+      text-align: center;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    /* Animated Living Character SVG */
+    .character-stage {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 16px;
+      position: relative;
+      animation: charFloat 3s ease-in-out infinite;
+    }
+    @keyframes charFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+    .char-arm-wave {
+      transform-origin: 125px 108px;
+      animation: waveHand 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes waveHand {
+      0% { transform: rotate(-12deg); }
+      100% { transform: rotate(24deg); }
+    }
+    .char-eye-blink {
+      transform-origin: center;
+      animation: blinkEye 4s infinite;
+    }
+    @keyframes blinkEye {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    /* ================= MAIN APP SHELL ================= */
+    #app-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 18px 90px;
+    }
+
+    /* Visual Aesthetic Top Navbar */
+    .top-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 18px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mini-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--grad-aurora);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-mini-logo svg {
+      background: #0d1025;
+      border-radius: 50%;
+      width: 100%;
+      height: 100%;
+      padding: 6px;
+    }
+
+    .profile-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-glass);
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .profile-pill:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: var(--accent-cyan);
+    }
+    .profile-avatar-sm {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-purple);
+    }
+
+    /* Visual Image Navigation Cards Bar */
+    .visual-nav-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    @media (max-width: 900px) {
+      .visual-nav-bar { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .visual-nav-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .nav-img-card {
+      position: relative;
+      height: 92px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 12px;
+      text-align: left;
+      background: #131631;
+    }
+    .nav-img-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+      transition: transform 0.4s, opacity 0.3s;
+    }
+    .nav-img-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 8, 20, 0.92) 15%, rgba(7, 8, 20, 0.2) 100%);
+    }
+    .nav-img-card:hover img {
+      transform: scale(1.08);
+      opacity: 0.75;
+    }
+    .nav-img-card.active {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 8px 25px rgba(34, 211, 238, 0.3);
+      transform: translateY(-3px);
+    }
+    .nav-img-card span {
+      position: relative;
+      z-index: 2;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #fff;
+      line-height: 1.2;
+    }
+    .nav-img-card small {
+      position: relative;
+      z-index: 2;
+      font-size: 0.72rem;
+      color: var(--accent-cyan);
+    }
+
+    /* Section Grid */
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .feature-box {
+      padding: 24px;
+    }
+    .badge-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.2);
+      color: #d8b4fe;
+      margin-bottom: 10px;
+    }
+
+    /* Breathing Orb */
+    .breath-orb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 20px 0;
+    }
+    .breath-orb {
+      width: 135px;
+      height: 135px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #22d3ee, #a855f7, #1e1b4b);
+      box-shadow: 0 0 40px rgba(34, 211, 238, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
+    }
+    .breath-orb.inhale { transform: scale(1.32); box-shadow: 0 0 65px rgba(34, 211, 238, 0.8); }
+    .breath-orb.hold { transform: scale(1.32); box-shadow: 0 0 65px rgba(244, 114, 182, 0.8); }
+    .breath-orb.exhale { transform: scale(0.92); transition-duration: 6s; }
+
+    /* Mood Check-in Pills */
+    .mood-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+    .mood-btn {
+      flex: 1;
+      min-width: 72px;
+      padding: 12px 8px;
+      border-radius: 16px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .mood-btn:hover, .mood-btn.selected {
+      background: rgba(168, 85, 247, 0.28);
+      border-color: var(--accent-purple);
+      transform: translateY(-2px);
+    }
+
+    /* Bubble Pop & Ripple */
+    .bubble-arena {
+      min-height: 170px;
+      background: rgba(7, 9, 24, 0.65);
+      border-radius: 18px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+    }
+    .stress-bubble {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.35), rgba(168, 85, 247, 0.35));
+      border: 1px solid rgba(244, 114, 182, 0.5);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      animation: popIn 0.3s ease;
+    }
+    .stress-bubble:hover { transform: scale(1.08); }
+    @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    #ripple-canvas {
+      width: 100%;
+      height: 200px;
+      border-radius: 18px;
+      background: radial-gradient(circle at center, #0f172a, #050712);
+      border: 1px solid var(--border-glass);
+      cursor: pointer;
+      display: block;
+      margin-top: 12px;
+    }
+
+    /* Profile Modal / Page */
+    .avatar-upload-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .avatar-preview-lg {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-cyan);
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+    }
+
+    /* Mini Games Canvas */
+    .game-canvas {
+      width: 100%;
+      height: 240px;
+      background: #060814;
+      border-radius: 18px;
+      border: 1px solid var(--border-glass);
+      display: block;
+      margin: 12px 0;
+    }
+
+    /* Zikir & List items */
+    .saved-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div>
-        <p class="eyebrow">Mindful Journal &amp; Ruang Tenang</p>
-        <h1>Ruang Tenang &amp; Refleksi Malam</h1>
+  <!-- Live Animated Night Sky Background -->
+  <canvas id="night-sky-canvas"></canvas>
+  <div class="aurora-bg">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+
+  <!-- ================= 1. LOGIN PAGE ================= -->
+  <section id="login-screen">
+    <div class="glass-card login-box">
+      <!-- Circular Custom Web Logo Top Center -->
+      <div class="logo-circle-wrapper" title="Logo Ruang Tenang">
+        <div class="logo-circle-inner">
+          <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="moonGrad" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22D3EE"/>
+                <stop offset="0.5" stop-color="#A855F7"/>
+                <stop offset="1" stop-color="#F472B6"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="26" stroke="url(#moonGrad)" stroke-width="2.5" stroke-dasharray="4 4"/>
+            <path d="M38 16C29.1634 16 22 23.1634 22 32C22 40.8366 29.1634 48 38 48C41.3 48 44.36 47 46.9 45.28C41.5 44.3 37.4 39.58 37.4 33.9C37.4 28.22 41.5 23.5 46.9 22.52C44.36 20.8 41.3 16 38 16Z" fill="url(#moonGrad)"/>
+            <circle cx="46" cy="20" r="2.5" fill="#22D3EE"/>
+            <circle cx="20" cy="21" r="1.8" fill="#F472B6"/>
+            <path d="M16 44C22 41 28 46 34 43C40 40 44 44 49 42" stroke="#22D3EE" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
       </div>
-      <nav class="tab-nav" aria-label="Navigasi Utama">
-        <button type="button" class="tab-btn active" data-tab="refleksi">Refleksi Malam</button>
-        <button type="button" class="tab-btn" data-tab="toples">Toples Syukur</button>
-        <button type="button" class="tab-btn" data-tab="fokus">Ruang Fokus &amp; Zikir</button>
-        <button type="button" class="tab-btn" data-tab="islami">Ruang Islami</button>
-        <button type="button" class="tab-btn" data-tab="curhat">Curhat &amp; Lepas Emosi</button>
-        <button type="button" class="tab-btn" data-tab="minigame">Ruang Mini-Game</button>
-      </nav>
+
+      <h1 style="font-size: 1.65rem; margin-bottom: 4px;">Ruang Tenang</h1>
+      <p style="color: var(--text-muted); font-size: 0.9rem;">Your aesthetic midnight sanctuary ✨</p>
+
+      <!-- Login Method Tabs -->
+      <div class="login-tabs">
+        <button class="login-tab active" onclick="switchLoginMethod('google', this)">Google</button>
+        <button class="login-tab" onclick="switchLoginMethod('email', this)">Email</button>
+        <button class="login-tab" onclick="switchLoginMethod('wa', this)">WhatsApp</button>
+      </div>
+
+      <!-- Name Input (for personalized welcome) -->
+      <div class="input-group">
+        <label>Nama Panggilan Kamu</label>
+        <input type="text" id="login-name" class="input-field" placeholder="Contoh: Zayn, Naya, Ihtizan..." />
+      </div>
+
+      <!-- Google Login Panel -->
+      <div id="method-google">
+        <div class="input-group">
+          <label>Akun Google (Gmail)</label>
+          <input type="email" id="login-google-email" class="input-field" placeholder="nama.kamu@gmail.com" />
+        </div>
+        <button class="google-btn" onclick="handleLogin('Google')">
+          <svg width="20" height="20" viewBox="0 0 48 48">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Lanjutkan dengan Google
+        </button>
+      </div>
+
+      <!-- Email Login Panel -->
+      <div id="method-email" class="hidden">
+        <div class="input-group">
+          <label>Alamat Email</label>
+          <input type="email" id="login-email-addr" class="input-field" placeholder="kamu@email.com" />
+        </div>
+        <div class="input-group">
+          <label>Kata Sandi</label>
+          <input type="password" id="login-email-pass" class="input-field" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary" style="width: 100%;" onclick="handleLogin('Email')">Masuk dengan Email</button>
+      </div>
+
+      <!-- WhatsApp Login Panel -->
+      <div id="method-wa" class="hidden">
+        <div class="input-group">
+          <label>Nomor WhatsApp Aktif</label>
+          <input type="tel" id="login-wa-num" class="input-field" placeholder="0812-3456-7890" />
+        </div>
+        <button class="btn-primary" style="width: 100%; background: linear-gradient(135deg, #10b981, #059669);" onclick="handleLogin('WhatsApp')">
+          Masuk via WhatsApp
+        </button>
+      </div>
+
+      <p id="login-error" style="color: #f472b6; font-size: 0.82rem; margin-top: 10px;"></p>
     </div>
-  </header>
+  </section>
 
-  <main class="container main-content">
-    <!-- TAB 1: REFLEKSI MALAM -->
-    <section id="tab-refleksi" class="tab-panel active">
-      <div class="grid-2">
-        <!-- Jeda Napas 4-4-6 -->
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Pernapasan</span>
-            <h2>Jeda Napas 4-4-6</h2>
-          </div>
-          <p class="muted">Ikuti ritme napas perlahan sebelum beristirahat: tarik 4 detik, tahan 4 detik, hembuskan 6 detik.</p>
-          <div class="breath-stage">
-            <div id="breathCircle" class="breath-circle">Siap</div>
-            <div id="breathPhase" class="breath-phase">Tekan mulai untuk latihan napas</div>
-            <div id="breathTimer" class="breath-timer">0s</div>
-          </div>
-          <div class="btn-row">
-            <button type="button" id="startBreathBtn" class="btn-primary">Mulai Napas</button>
-            <button type="button" id="stopBreathBtn" class="btn-secondary">Hentikan</button>
-          </div>
-        </article>
+  <!-- ================= 2. LIVING CHARACTER WELCOME SCREEN ================= -->
+  <section id="welcome-screen" class="hidden">
+    <div class="glass-card welcome-card">
+      <div class="character-stage">
+        <!-- Animated Waving Astro-Spirit Character -->
+        <svg viewBox="0 0 180 180" width="170" height="170" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bodyGlow" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#E0F2FE"/>
+              <stop offset="65%" stop-color="#C084FC"/>
+              <stop offset="100%" stop-color="#6366F1"/>
+            </radialGradient>
+          </defs>
+          <!-- Soft Halo -->
+          <circle cx="90" cy="90" r="74" fill="rgba(34,211,238,0.12)" stroke="rgba(168,85,247,0.4)" stroke-width="2" stroke-dasharray="6 6"/>
+          <!-- Waving Right Arm -->
+          <g class="char-arm-wave">
+            <path d="M124 105 C145 88, 156 72, 148 62 C141 54, 128 68, 118 88" fill="url(#bodyGlow)" stroke="#fff" stroke-width="2"/>
+            <circle cx="147" cy="61" r="6" fill="#22D3EE"/>
+          </g>
+          <!-- Left Arm -->
+          <path d="M56 105 C38 112, 32 126, 42 132 C50 136, 58 122, 62 112" fill="url(#bodyGlow)" stroke="#fff" stroke-width="2"/>
+          <!-- Main Spirit Body -->
+          <path d="M52 95 C52 55, 128 55, 128 95 C128 132, 114 148, 90 148 C66 148, 52 132, 52 95 Z" fill="url(#bodyGlow)" stroke="#ffffff" stroke-width="2.5"/>
+          <!-- Headphones (Gen Z touch) -->
+          <path d="M48 86 C48 48, 132 48, 132 86" fill="none" stroke="#22D3EE" stroke-width="6" stroke-linecap="round"/>
+          <rect x="40" y="74" width="14" height="26" rx="7" fill="#F472B6" stroke="#fff" stroke-width="2"/>
+          <rect x="126" y="74" width="14" height="26" rx="7" fill="#F472B6" stroke="#fff" stroke-width="2"/>
+          <!-- Face Screen -->
+          <rect x="64" y="72" width="52" height="36" rx="18" fill="#090D24"/>
+          <!-- Blinking Eyes -->
+          <g class="char-eye-blink">
+            <circle cx="78" cy="88" r="5" fill="#22D3EE"/>
+            <circle cx="102" cy="88" r="5" fill="#22D3EE"/>
+            <circle cx="79.5" cy="86.5" r="1.8" fill="#fff"/>
+            <circle cx="103.5" cy="86.5" r="1.8" fill="#fff"/>
+          </g>
+          <!-- Happy Smile -->
+          <path d="M84 96 Q90 102 96 96" stroke="#F472B6" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Floating Star -->
+          <polygon points="90,22 93,29 100,29 94,34 96,41 90,36 84,41 86,34 80,29 87,29" fill="#FDE047"/>
+        </svg>
+      </div>
 
-        <!-- Pertanyaan Refleksi Stoik & Jurnal Privat -->
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Jurnal Malam</span>
-            <h2>Refleksi Stoik &amp; Jurnal Privat</h2>
-          </div>
-          <p id="stoicPrompt" class="prompt-box">Apa yang berada di luar kendaliku hari ini, dan bagaimana aku bisa melepaskannya dengan ikhlas?</p>
-          <div class="btn-row" style="margin-bottom: 0.75rem;">
-            <button type="button" id="newPromptBtn" class="btn-secondary">Ganti Pertanyaan</button>
-          </div>
-          <label for="journalInput" class="sr-only">Catatan Jurnal Malam</label>
-          <textarea id="journalInput" rows="4" placeholder="Tuliskan isi pikiran, rasa syukur, atau hal yang ingin kamu lepaskan malam ini..."></textarea>
-          <div class="btn-row">
-            <button type="button" id="saveJournalBtn" class="btn-primary">Simpan Jurnal</button>
-            <span id="journalStatus" class="muted"></span>
-          </div>
-          <div id="journalList" class="journal-list"></div>
-        </article>
+      <span class="badge-tag">✨ Welcome Home</span>
+      <h2 id="welcome-title" style="font-size: 1.8rem; margin-bottom: 10px;">Halo, Teman!</h2>
+      <p id="welcome-sub" style="color: var(--text-muted); line-height: 1.6; margin-bottom: 24px;">
+        Senang banget kamu mampir malam ini. Tarik napas pelan, tinggalkan penatmu di luar, dan nikmati ruang tenangmu.
+      </p>
+      <button class="btn-primary" style="width: 100%; font-size: 1rem;" onclick="enterMainApp()">
+        Masuk ke Ruang Tenang →
+      </button>
+    </div>
+  </section>
 
-        <!-- Suara Pengantar Tidur & Adab Tidur Islami -->
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Ketenangan Malam</span>
-            <h2>Suara Pengantar Tidur &amp; Adab Tidur</h2>
-          </div>
-          <p class="muted">Pilih suara ambient lembut untuk menemani waktu tenang sebelum tidur.</p>
-          <div class="sound-grid">
-            <button type="button" class="sound-btn" data-sound="rain">Hujan Malam</button>
-            <button type="button" class="sound-btn" data-sound="wave">Ombak Pelan</button>
-            <button type="button" class="sound-btn" data-sound="warm">Nada Hangat</button>
-            <button type="button" id="stopSleepSoundBtn" class="btn-secondary">Matikan Suara</button>
-          </div>
-          <p id="sleepSoundStatus" class="muted" style="margin-top: 0.6rem;">Suara pengantar tidur belum aktif.</p>
+  <!-- ================= 3. MAIN APPLICATION ================= -->
+  <main id="app-shell" class="hidden">
+    <!-- Top Header -->
+    <header class="glass-card top-navbar">
+      <div class="brand-cluster">
+        <div class="brand-mini-logo">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M38 16C29.16 16 22 23.16 22 32C22 40.84 29.16 48 38 48C41.3 48 44.36 47 46.9 45.28C41.5 44.3 37.4 39.58 37.4 33.9C37.4 28.22 41.5 23.5 46.9 22.52C44.36 20.8 41.3 16 38 16Z" fill="#22D3EE"/>
+          </svg>
+        </div>
+        <div>
+          <h2 style="font-size: 1.15rem;">Ruang Tenang</h2>
+          <p style="font-size: 0.78rem; color: var(--text-muted);" id="header-greeting">Malam yang tenang untukmu</p>
+        </div>
+      </div>
 
-          <div class="adab-box">
-            <h3>Adab Tidur Islami</h3>
-            <ul class="clean-list">
-              <li>Berwudhu sebelum berbaring dan membersihkan tempat tidur.</li>
-              <li>Membaca doa sebelum tidur: <em>"Bismika Allahumma amutu wa ahya."</em></li>
-              <li>Bertasbih, bertahmid, dan bertakbir serta memaafkan sesama sebelum terlelap.</li>
-            </ul>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div class="profile-pill" onclick="switchTab('profil')" title="Edit Profil & Upload Foto">
+          <img id="nav-avatar" class="profile-avatar-sm" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Avatar">
+          <div style="text-align: left;">
+            <div id="nav-username" style="font-size: 0.85rem; font-weight: 700;">Pengguna</div>
+            <div style="font-size: 0.7rem; color: var(--accent-cyan);">Edit Profil</div>
           </div>
-        </article>
+        </div>
+        <button class="btn-ghost" style="padding: 8px 12px; font-size: 0.8rem;" onclick="logoutUser()">Keluar</button>
+      </div>
+    </header>
 
-        <!-- Pintasan ke Ruang Mini-Game -->
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Zona Interaktif</span>
-            <h2>Ruang Mini-Game</h2>
-          </div>
-          <p class="muted">Semua mini-game (Tangkap Bintang Jatuh, Lompat Awan Malam, Kunang-Kunang Taman Malam, dan Pola Konstelasi Malam) lengkap dengan papan skor dan animasi rekor baru ada di tab khusus.</p>
-          <div class="btn-row">
-            <button type="button" id="goToMiniGameTabBtn" class="btn-primary">Buka Ruang Mini-Game</button>
-          </div>
-        </article>
+    <!-- Visual Image Navigation Bar (6 Aesthetic Cards with Real Photos) -->
+    <nav class="visual-nav-bar">
+      <button class="nav-img-card active" data-tab="sanctuary" onclick="switchTab('sanctuary')">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=500&q=80" alt="Langit Malam">
+        <small>Vibe & Napas</small>
+        <span>Ruang Tenang</span>
+      </button>
+
+      <button class="nav-img-card" data-tab="jurnal" onclick="switchTab('jurnal')">
+        <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=500&q=80" alt="Jurnal">
+        <small>Refleksi & Syukur</small>
+        <span>Jurnal & Toples</span>
+      </button>
+
+      <button class="nav-img-card" data-tab="fokus" onclick="switchTab('fokus')">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=500&q=80" alt="Fokus & Zikir">
+        <small>Deep Focus</small>
+        <span>Fokus & Zikir</span>
+      </button>
+
+      <button class="nav-img-card" data-tab="emosi" onclick="switchTab('emosi')">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=500&q=80" alt="Lepas Emosi">
+        <small>Stress Relief</small>
+        <span>Curhat & Lepas</span>
+      </button>
+
+      <button class="nav-img-card" data-tab="games" onclick="switchTab('games')">
+        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=500&q=80" alt="Mini Game">
+        <small>Chill Arcade</small>
+        <span>Mini-Game Malam</span>
+      </button>
+
+      <button class="nav-img-card" data-tab="profil" onclick="switchTab('profil')">
+        <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=80" alt="Profil">
+        <small>Identity</small>
+        <span>Profil Saya</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: RUANG TENANG (Breath, Mood, Ambient Sounds — Adab Tidur Islami Dihapus) -->
+    <section id="tab-sanctuary" class="tab-content section-grid">
+      <!-- Mood Check-In -->
+      <div class="glass-card feature-box">
+        <span class="badge-tag">Mood Check-In</span>
+        <h3>Gimana vibe kamu malam ini?</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">Pilih perasaanmu sekarang untuk afirmasi khusus.</p>
+        <div class="mood-grid">
+          <button class="mood-btn" onclick="selectMood('Lelah', 'Istirahat itu produktif, kok. Kamu udah berjuang hebat hari ini. 🌙', this)">😴<br><small>Lelah</small></button>
+          <button class="mood-btn" onclick="selectMood('Overthinking', 'Tarik napas dulu. Nggak semua hal harus selesai malam ini juga. ✨', this)">🌀<br><small>Overthinking</small></button>
+          <button class="mood-btn" onclick="selectMood('Tenang', 'Nikmati ketenangan malam ini, simpan energi baiknya buat besok. 🌊', this)">😌<br><small>Tenang</small></button>
+          <button class="mood-btn" onclick="selectMood('Sedih', 'Valid banget kalau kamu lagi sedih. Peluk jauh buat kamu malam ini. 💜', this)">🥺<br><small>Sedih</small></button>
+        </div>
+        <div id="mood-affirmation" class="saved-item" style="border-color: rgba(34, 211, 238, 0.35);">
+          Pilih salah satu mood di atas untuk mendapatkan pesan hangat.
+        </div>
+      </div>
+
+      <!-- Jeda Napas 4-4-6 -->
+      <div class="glass-card feature-box" style="text-align: center;">
+        <span class="badge-tag">Pernapasan 4-4-6</span>
+        <h3>Jeda Napas Penenang</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">Tarik 4 detik • Tahan 4 detik • Hembuskan 6 detik</p>
+        <div class="breath-orb-wrap">
+          <div id="breath-orb" class="breath-orb">Siap</div>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <button class="btn-primary" onclick="startBreathing()">Mulai Napas</button>
+          <button class="btn-ghost" onclick="stopBreathing()">Hentikan</button>
+        </div>
+      </div>
+
+      <!-- Ambient Soundscapes (Web Audio Synthesizer) -->
+      <div class="glass-card feature-box">
+        <span class="badge-tag">Ambient Audio</span>
+        <h3>Suara Latar Malam</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px;">Putar suara ambient lembut untuk menemani istirahat atau fokusmu.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <button class="btn-ghost" onclick="playAmbient('rain')">🌧️ Hujan Malam</button>
+          <button class="btn-ghost" onclick="playAmbient('wave')">🌊 Ombak Pelan</button>
+          <button class="btn-ghost" onclick="playAmbient('pad')">🌌 Nada Hangat</button>
+          <button class="btn-ghost" style="border-color: #f472b6; color: #f472b6;" onclick="stopAmbient()">⏹️ Matikan Suara</button>
+        </div>
+        <p id="ambient-status" style="margin-top: 14px; font-size: 0.85rem; color: var(--accent-cyan);">Status: Suara belum aktif</p>
       </div>
     </section>
 
-    <!-- TAB 2: TOPLES SYUKUR -->
-    <section id="tab-toples" class="tab-panel">
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Ambil Catatan</span>
-            <h2>Toples Penenang</h2>
-          </div>
-          <div id="jarRandomDisplay" class="jar-display">
-            Tekan tombol di bawah untuk membuka satu catatan penenang.
-          </div>
-          <div class="btn-row">
-            <button type="button" id="pickJarNoteBtn" class="btn-primary">Ambil Satu Catatan Penenang</button>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Simpan ke Toples</span>
-            <span id="jarCountLabel" class="muted">0 catatan tersimpan</span>
-          </div>
-          <label for="jarInput" class="sr-only">Tulis catatan syukur atau penyemangat</label>
-          <textarea id="jarInput" rows="4" placeholder="Tulis hal baik hari ini atau pesan penyemangat untuk dirimu di masa depan..."></textarea>
-          <div class="card-footer-row">
-            <span class="muted">Menjadi bekal saat hari terasa berat</span>
-            <div class="btn-row" style="margin-top: 0;">
-              <button type="button" id="viewJarNotesBtn" class="btn-secondary">Lihat Catatan</button>
-              <button type="button" id="addJarNoteBtn" class="btn-primary">+ Masukkan ke Toples</button>
-            </div>
-          </div>
-        </article>
+    <!-- TAB 2: JURNAL & TOPLES SYUKUR -->
+    <section id="tab-jurnal" class="tab-content section-grid hidden">
+      <div class="glass-card feature-box">
+        <span class="badge-tag">Refleksi Malam</span>
+        <h3>Jurnal Stoik & Privat</h3>
+        <p id="stoic-prompt" style="color: #d8b4fe; font-weight: 600; margin: 10px 0;">
+          "Apa yang berada di luar kendaliku hari ini, dan bagaimana aku bisa melepaskannya dengan ikhlas?"
+        </p>
+        <button class="btn-ghost" style="font-size: 0.78rem; margin-bottom: 12px;" onclick="nextPrompt()">🔄 Ganti Pertanyaan</button>
+        <textarea id="journal-input" class="input-field" rows="3" placeholder="Tulis isi pikiranmu di sini..."></textarea>
+        <button class="btn-primary" style="margin-top: 12px; width: 100%;" onclick="saveJournal()">Simpan Jurnal</button>
+        <div id="journal-list" style="margin-top: 14px; max-height: 170px; overflow-y: auto;"></div>
       </div>
 
-      <article id="jarListCard" class="card" style="margin-top: 1.25rem;">
-        <div class="card-header">
-          <span class="badge">Isi Toples Syukur</span>
-          <button type="button" id="toggleJarListBtn" class="btn-secondary btn-sm">Sembunyikan Daftar</button>
+      <div class="glass-card feature-box">
+        <span class="badge-tag">Gratitude Jar</span>
+        <h3>Toples Syukur & Penenang</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 12px;">Simpan hal kecil yang bikin kamu bersyukur hari ini.</p>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="jar-input" class="input-field" placeholder="Contoh: Kopi enak sore ini..." />
+          <button class="btn-primary" onclick="addJarNote()">+ Simpan</button>
         </div>
-        <div id="jarListContainer" class="jar-list-container"></div>
-      </article>
-    </section>
-
-    <!-- TAB 3: RUANG FOKUS & ZIKIR -->
-    <section id="tab-fokus" class="tab-panel">
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Sesi Tenang</span>
-            <h2>Timer Fokus &amp; Suara Latar</h2>
-          </div>
-          <div class="preset-row">
-            <button type="button" class="btn-secondary btn-sm focus-preset" data-minutes="15">15 Menit</button>
-            <button type="button" class="btn-secondary btn-sm focus-preset" data-minutes="25">25 Menit</button>
-            <button type="button" class="btn-secondary btn-sm focus-preset" data-minutes="45">45 Menit</button>
-          </div>
-          <div id="focusTimerDisplay" class="focus-timer">25:00</div>
-          <p id="focusQuote" class="muted" style="text-align: center; margin-bottom: 1rem;">"Kerjakan satu langkah kecil dengan penuh kesadaran."</p>
-          <div class="btn-row" style="justify-content: center;">
-            <button type="button" id="startFocusBtn" class="btn-primary">Mulai Timer</button>
-            <button type="button" id="pauseFocusBtn" class="btn-secondary">Jeda</button>
-            <button type="button" id="resetFocusBtn" class="btn-secondary">Reset</button>
-          </div>
-          <div class="sound-grid" style="margin-top: 1rem;">
-            <button type="button" class="sound-btn" data-sound="rain">Suara Hujan</button>
-            <button type="button" class="sound-btn" data-sound="wave">Suara Ombak</button>
-            <button type="button" id="stopFocusSoundBtn" class="btn-secondary">Hentikan Suara</button>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Penghitung Interaktif</span>
-            <h2>Zikir &amp; Doa Penenang</h2>
-          </div>
-          <div class="dhikr-selector">
-            <button type="button" class="dhikr-pill active" data-dhikr="Subhanallah" data-target="33" data-meaning="Maha Suci Allah — menenangkan hati dan menyucikan jiwa.">Subhanallah (33x)</button>
-            <button type="button" class="dhikr-pill" data-dhikr="Alhamdulillah" data-target="33" data-meaning="Segala puji bagi Allah — menumbuhkan rasa syukur.">Alhamdulillah (33x)</button>
-            <button type="button" class="dhikr-pill" data-dhikr="Allahu Akbar" data-target="33" data-meaning="Allah Maha Besar — menguatkan jiwa saat menghadapi ujian.">Allahu Akbar (33x)</button>
-            <button type="button" class="dhikr-pill" data-dhikr="Hasbunallah wa ni'mal wakil" data-target="7" data-meaning="Cukuplah Allah sebagai Penolong kami dan sebaik-baik Pelindung.">Hasbunallah (7x)</button>
-          </div>
-          <div class="dhikr-box">
-            <div id="dhikrTitle" class="dhikr-title">Subhanallah</div>
-            <p id="dhikrMeaning" class="muted">Maha Suci Allah — menenangkan hati dan menyucikan jiwa.</p>
-            <div id="dhikrCounter" class="dhikr-counter">0 / 33</div>
-          </div>
-          <div class="btn-row" style="justify-content: center;">
-            <button type="button" id="tapDhikrBtn" class="btn-primary">+ Hitung Zikir</button>
-            <button type="button" id="resetDhikrBtn" class="btn-secondary">Reset Hitungan</button>
-          </div>
-        </article>
+        <div style="margin-top: 14px; display: flex; gap: 10px;">
+          <button class="btn-ghost" style="flex: 1;" onclick="pickRandomJar()">✨ Ambil 1 Catatan Acak</button>
+        </div>
+        <div id="jar-highlight" class="saved-item" style="border-color: var(--accent-mint);">
+          Klik "Ambil 1 Catatan Acak" saat harimu terasa berat.
+        </div>
       </div>
     </section>
 
-    <!-- TAB 4: RUANG ISLAMI -->
-    <section id="tab-islami" class="tab-panel">
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Kisah Teladan</span>
-            <h2>Kisah Penenang Hati</h2>
-          </div>
-          <div id="storyBox" class="story-box"></div>
-          <div class="btn-row">
-            <button type="button" id="nextStoryBtn" class="btn-primary">Kisah Teladan Berikutnya</button>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Mini-Game Zikir</span>
-            <h2>Susun Kalimat Zikir</h2>
-          </div>
-          <p class="muted">Klik potongan kata di bawah untuk menyusun kalimat zikir dengan urutan yang tepat.</p>
-          <div id="wordBank" class="word-chip-group"></div>
-          <p class="muted" style="margin-top: 0.75rem; margin-bottom: 0.35rem;">Susunanmu:</p>
-          <div id="arrangedSentence" class="arranged-box">Belum ada kata yang dipilih.</div>
-          <p id="arrangeFeedback" class="feedback-text"></p>
-          <div class="btn-row">
-            <button type="button" id="checkArrangeBtn" class="btn-primary">Periksa Susunan</button>
-            <button type="button" id="clearArrangeBtn" class="btn-secondary">Ulangi</button>
-            <button type="button" id="nextArrangeBtn" class="btn-secondary">Soal Baru</button>
-          </div>
-        </article>
+    <!-- TAB 3: FOKUS & ZIKIR -->
+    <section id="tab-fokus" class="tab-content section-grid hidden">
+      <div class="glass-card feature-box" style="text-align: center;">
+        <span class="badge-tag">Pomodoro Chill</span>
+        <h3>Timer Fokus Malam</h3>
+        <div style="display: flex; gap: 8px; justify-content: center; margin: 12px 0;">
+          <button class="btn-ghost" onclick="setTimer(15)">15m</button>
+          <button class="btn-ghost" onclick="setTimer(25)">25m</button>
+          <button class="btn-ghost" onclick="setTimer(45)">45m</button>
+        </div>
+        <div id="timer-display" style="font-size: 3rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif; margin: 12px 0; color: var(--accent-cyan);">
+          25:00
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <button class="btn-primary" onclick="startTimer()">Mulai</button>
+          <button class="btn-ghost" onclick="pauseTimer()">Jeda</button>
+          <button class="btn-ghost" onclick="resetTimer()">Reset</button>
+        </div>
       </div>
 
-      <article class="card" style="margin-top: 1.25rem;">
-        <div class="card-header quiz-top-meta">
-          <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-            <span class="badge" id="quizPackBadge">Kuis Islami • Paket 1 (10 Soal)</span>
-            <span id="quizProgressLabel" class="muted">Soal 1 / 10</span>
-          </div>
-          <div class="quiz-stats">
-            <span id="quizStreakBadge" class="streak-pill">Streak: 0</span>
-            <span id="quizScoreLabel" class="muted">Skor: 0</span>
-          </div>
+      <div class="glass-card feature-box" style="text-align: center;">
+        <span class="badge-tag">Tasbih Digital</span>
+        <h3>Zikir Penenang Hati</h3>
+        <select id="zikir-select" class="input-field" style="margin: 12px 0;" onchange="resetZikir()">
+          <option value="Subhanallah|33">Subhanallah (33x)</option>
+          <option value="Alhamdulillah|33">Alhamdulillah (33x)</option>
+          <option value="Allahu Akbar|33">Allahu Akbar (33x)</option>
+          <option value="Astaghfirullah|100">Astaghfirullah (100x)</option>
+        </select>
+        <div id="zikir-count" style="font-size: 2.6rem; font-weight: 800; margin: 10px 0;">0 / 33</div>
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <button class="btn-primary" style="padding: 14px 28px; font-size: 1.05rem;" onclick="incrementZikir()">+ Hitung Zikir</button>
+          <button class="btn-ghost" onclick="resetZikir()">Reset</button>
         </div>
-
-        <div class="quiz-stage">
-          <div id="quizCharacterCard" class="quiz-character-box mood-neutral" aria-live="polite">
-            <svg id="quizCharacterSvg" class="quiz-character-svg" viewBox="0 0 120 120" role="img" aria-label="Karakter Kuis">
-              <circle id="charAura" cx="60" cy="60" r="50" fill="rgba(122, 162, 247, 0.14)" />
-              <path d="M34 40 Q60 22 86 40 L82 48 L38 48 Z" fill="#7aa2f7" />
-              <circle cx="60" cy="64" r="24" fill="#fde68a" stroke="#eab308" stroke-width="2" />
-              <g id="charEyesNormal">
-                <circle cx="51" cy="61" r="3" fill="#0f172a" />
-                <circle cx="69" cy="61" r="3" fill="#0f172a" />
-              </g>
-              <g id="charEyesHappy" style="display: none;">
-                <path d="M47 61 Q51 55 55 61" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
-                <path d="M65 61 Q69 55 73 61" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round" />
-              </g>
-              <g id="charEyesSad" style="display: none;">
-                <path d="M47 57 L55 60" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
-                <path d="M73 57 L65 60" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
-                <circle cx="51" cy="63" r="2.7" fill="#0f172a" />
-                <circle cx="69" cy="63" r="2.7" fill="#0f172a" />
-              </g>
-              <path id="charMouth" d="M52 72 Q60 76 68 72" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
-              <g id="charSparkles" style="display: none;">
-                <polygon points="22,28 24,33 29,35 24,37 22,42 20,37 15,35 20,33" fill="#fde047" />
-                <polygon points="98,26 100,31 105,33 100,35 98,40 96,35 91,33 96,31" fill="#6ee7b7" />
-                <circle cx="60" cy="18" r="3" fill="#fde047" />
-              </g>
-            </svg>
-            <div id="charMoodLabel" class="char-mood-label">Siap Menjawab</div>
-          </div>
-
-          <div class="quiz-question-area">
-            <h2 id="quizQuestion" style="margin-bottom: 0.85rem;">Memuat pertanyaan...</h2>
-            <div id="quizOptions" class="quiz-options"></div>
-            <p id="quizFeedback" class="feedback-text"></p>
-            <div class="btn-row" style="margin-top: 0.75rem;">
-              <button type="button" id="nextQuizBtn" class="btn-primary">Pertanyaan Berikutnya</button>
-              <button type="button" id="newQuizSetBtn" class="btn-secondary btn-sm">Ganti Paket Soal</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="quiz-history-section">
-          <div class="card-header" style="margin-bottom: 0.5rem;">
-            <h3>Histori Jawaban Kuis</h3>
-            <button type="button" id="clearQuizHistoryBtn" class="btn-secondary btn-sm">Hapus Histori</button>
-          </div>
-          <div id="quizHistoryList" class="quiz-history-list"></div>
-        </div>
-      </article>
-    </section>
-
-    <!-- TAB 5: CURHAT & LEPAS EMOSI -->
-    <section id="tab-curhat" class="tab-panel">
-      <div class="grid-2">
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Ruang Curhat</span>
-            <h2>Ceritakan Isi Hatimu</h2>
-          </div>
-          <p class="muted">Tulis apa pun yang sedang mengganjal, bikin capek, atau bikin sedih. Kamu akan mendapat balasan yang menenangkan.</p>
-          <label for="curhatInput" class="sr-only">Tulis curhatanmu</label>
-          <textarea id="curhatInput" rows="4" placeholder="Hari ini aku merasa..."></textarea>
-          <div class="btn-row">
-            <button type="button" id="sendCurhatBtn" class="btn-primary">Kirim Curhatan</button>
-            <button type="button" id="clearCurhatHistoryBtn" class="btn-secondary btn-sm">Hapus Riwayat</button>
-          </div>
-
-          <div id="curhatReplyBox" class="curhat-reply-box" aria-live="polite">
-            <span class="reply-label">Balasan Hangat Untukmu</span>
-            <p id="curhatReplyText">Aku di sini mendengarkan. Tarik napas pelan-pelan, ceritakan saja apa yang sedang kamu rasakan.</p>
-          </div>
-
-          <div id="curhatHistoryList" class="curhat-history"></div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Lepas Emosi</span>
-            <h2>Tulis &amp; Hancurkan Beban</h2>
-          </div>
-          <p class="muted">Ketik hal yang bikin kesal atau penat, lalu tekan <strong>Hancurkan Tulisan</strong> agar meledak jadi serpihan.</p>
-          <label for="smashTextInput" class="sr-only">Tulis hal yang ingin dihancurkan</label>
-          <input type="text" id="smashTextInput" class="text-input" placeholder="Ketik emosi atau beban yang ingin dilepaskan..." />
-          <div class="btn-row">
-            <button type="button" id="smashBtn" class="btn-danger-action">Hancurkan Tulisan</button>
-            <span class="muted">Dihancurkan: <strong id="smashCount">0</strong></span>
-          </div>
-          <div id="smashArena" class="smash-arena" aria-label="Arena Menghancurkan Tulisan">
-            <div id="smashDisplayText" class="smash-display-text">Siap dilepaskan</div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Lepas Emosi</span>
-            <h2>Pecahkan Gelembung Resah</h2>
-          </div>
-          <p class="muted">Klik gelembung yang muncul untuk melepaskan rasa kesal, cemas, atau lelah satu per satu.</p>
-          <div class="game-meta">
-            <span>Gelembung Pecah: <strong id="popCount">0</strong></span>
-            <button type="button" id="spawnBubblesBtn" class="btn-secondary btn-sm">Tambah Gelembung</button>
-          </div>
-          <div id="bubbleArena" class="bubble-arena" aria-label="Arena Gelembung Resah"></div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <span class="badge">Mini-Game Relaksasi</span>
-            <h2>Riak Air Tenang</h2>
-          </div>
-          <p class="muted">Klik atau sentuh permukaan air untuk menciptakan riak tenang dan nada lembut yang menenangkan pikiran.</p>
-          <div class="game-meta">
-            <span>Riak Tercipta: <strong id="rippleCount">0</strong></span>
-            <button type="button" id="clearRippleBtn" class="btn-secondary btn-sm">Tenangkan Air</button>
-          </div>
-          <div id="ripplePond" class="ripple-pond" aria-label="Kolam Riak Air Tenang">
-            <span class="pond-hint">Sentuh bagian mana saja di kolam ini</span>
-          </div>
-        </article>
       </div>
     </section>
 
-    <!-- TAB 6: RUANG MINI-GAME -->
-    <section id="tab-minigame" class="tab-panel">
-      <!-- Papan Skor Utama Semua Mini-Game -->
-      <article class="card scoreboard-card">
-        <div class="card-header">
-          <div>
-            <span class="badge">Papan Skor Mini-Game</span>
-            <h2 style="margin-top: 0.25rem;">Rekor &amp; Skor Tertinggi</h2>
-          </div>
-          <button type="button" id="resetAllScoresBtn" class="btn-secondary btn-sm">Reset Semua Best Skor</button>
+    <!-- TAB 4: CURHAT & LEPAS EMOSI -->
+    <section id="tab-emosi" class="tab-content section-grid hidden">
+      <div class="glass-card feature-box">
+        <span class="badge-tag">Safe Space</span>
+        <h3>Ruang Curhat & Hancurkan Beban</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 10px;">Tulis hal yang bikin kesal, lalu hancurkan sampai hilang.</p>
+        <textarea id="vent-input" class="input-field" rows="3" placeholder="Ketik semua unek-unekmu di sini..."></textarea>
+        <div style="display: flex; gap: 10px; margin-top: 12px;">
+          <button class="btn-primary" style="flex: 1;" onclick="shredStress()">💥 Hancurkan Tulisan</button>
+          <button class="btn-ghost" onclick="warmReply()">💬 Minta Respon Hangat</button>
         </div>
-        <div class="scoreboard-grid">
-          <div class="score-tile">
-            <div class="score-tile-title">Tangkap Bintang Jatuh</div>
-            <div class="score-tile-values">
-              <span>Skor: <strong id="boardLanternCur">0</strong></span>
-              <span class="best-tag">Best: <strong id="boardLanternBest">0</strong></span>
-            </div>
-          </div>
-          <div class="score-tile">
-            <div class="score-tile-title">Lompat Awan Malam</div>
-            <div class="score-tile-values">
-              <span>Skor: <strong id="boardCloudCur">0</strong></span>
-              <span class="best-tag">Best: <strong id="boardCloudBest">0</strong></span>
-            </div>
-          </div>
-          <div class="score-tile">
-            <div class="score-tile-title">Kunang-Kunang Taman</div>
-            <div class="score-tile-values">
-              <span>Skor: <strong id="boardFireflyCur">0</strong></span>
-              <span class="best-tag">Best: <strong id="boardFireflyBest">0</strong></span>
-            </div>
-          </div>
-          <div class="score-tile">
-            <div class="score-tile-title">Pola Konstelasi</div>
-            <div class="score-tile-values">
-              <span>Skor: <strong id="boardConstCur">0</strong></span>
-              <span class="best-tag">Best: <strong id="boardConstBest">0</strong></span>
-            </div>
-          </div>
+        <div id="vent-response" class="saved-item" style="margin-top: 12px;">
+          Aku di sini mendengarkan. Ceritakan apa pun tanpa takut dihakimi.
         </div>
-      </article>
+      </div>
 
-      <div class="grid-2" style="margin-top: 1.25rem;">
-        <!-- GAME 1 (TIDUR): TANGKAP BINTANG JATUH -->
-        <article class="card game-card" id="cardLanternGame">
-          <div class="card-header">
-            <span class="badge">Mini-Game Tidur</span>
-            <h2>Tangkap Bintang Jatuh</h2>
-          </div>
-          <p class="muted">Geser lentera (mouse/jari atau panah <strong>← / →</strong>) untuk menangkap bintang jatuh. Terlewat 5 bintang = ronde berakhir.</p>
-          <div class="game-meta">
-            <span>Skor: <strong id="lanternCount">0</strong> • Miss: <strong id="lanternMiss">0</strong>/5</span>
-            <div class="btn-group-inline">
-              <button type="button" id="moveLeftBtn" class="btn-secondary btn-sm" aria-label="Geser Kiri">←</button>
-              <button type="button" id="moveRightBtn" class="btn-secondary btn-sm" aria-label="Geser Kanan">→</button>
-              <button type="button" id="finishLanternBtn" class="btn-secondary btn-sm">Selesai</button>
-            </div>
-          </div>
-          <div id="lanternSky" class="lantern-sky" aria-label="Arena Tangkap Bintang Jatuh">
-            <div id="catcherLantern" class="catcher-lantern">🏮</div>
+      <div class="glass-card feature-box">
+        <span class="badge-tag">Stress Pop</span>
+        <h3>Pecahkan Gelembung Resah</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Klik gelembung untuk melepaskannya (<strong id="pop-counter">0</strong> pecah)</p>
+        <div id="bubble-arena" class="bubble-arena"></div>
+        <button class="btn-ghost" style="width: 100%;" onclick="spawnBubbles()">+ Tambah Gelembung Baru</button>
+      </div>
 
-            <div id="lanternStartOverlay" class="game-overlay">
-              <h3>Tangkap Bintang Jatuh</h3>
-              <p class="muted">Tangkap bintang jatuh sebanyak mungkin sebelum 5 bintang terlewat.</p>
-              <button type="button" id="startLanternBtn" class="btn-primary">Start Game</button>
-            </div>
+      <div class="glass-card feature-box">
+        <span class="badge-tag">Water Zen</span>
+        <h3>Kolam Riak Air Tenang</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Sentuh permukaan kolam untuk menciptakan riak cahaya.</p>
+        <canvas id="ripple-canvas"></canvas>
+      </div>
+    </section>
 
-            <div id="lanternOverOverlay" class="game-overlay hidden">
-              <h3>Ronde Selesai</h3>
-              <p class="muted">Skor Akhir: <strong id="lanternFinalScore">0</strong> • Best: <strong id="lanternOverBest">0</strong></p>
-              <button type="button" id="restartLanternBtn" class="btn-primary">Main Lagi</button>
-            </div>
-          </div>
-        </article>
+    <!-- TAB 5: MINI-GAME MALAM -->
+    <section id="tab-games" class="tab-content section-grid hidden">
+      <div class="glass-card feature-box">
+        <span class="badge-tag">Arcade Santai</span>
+        <h3>Tangkap Bintang Jatuh</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Gerakkan kursor/jari di layar untuk menangkap bintang jatuh! Skor: <strong id="star-score">0</strong></p>
+        <canvas id="star-game-canvas" class="game-canvas"></canvas>
+        <button class="btn-primary" style="width: 100%;" onclick="startStarGame()">Mulai Tangkap Bintang</button>
+      </div>
 
-        <!-- GAME 2: LOMPAT AWAN MALAM -->
-        <article class="card game-card" id="cardCloudGame">
-          <div class="card-header">
-            <span class="badge">Refleks Santai</span>
-            <h2>Lompat Awan Malam</h2>
-          </div>
-          <p class="muted">Klik arena, tekan <strong>Spasi</strong>, atau tombol <strong>Lompat</strong> untuk melewati awan. Tabrak 3x = Kalah.</p>
-          <div class="game-meta">
-            <span>Skor: <strong id="cloudScore">0</strong> • Tabrakan: <strong id="cloudHits">0</strong>/3</span>
-            <div class="btn-group-inline">
-              <button type="button" id="jumpCloudBtn" class="btn-primary btn-sm">Lompat</button>
-              <button type="button" id="resetCloudBtn" class="btn-secondary btn-sm">Ulang</button>
-            </div>
-          </div>
-          <div id="cloudArena" class="cloud-arena" aria-label="Arena Lompat Awan Malam">
-            <div id="cloudRunner" class="cloud-runner">🌕</div>
+      <div class="glass-card feature-box">
+        <span class="badge-tag">Taman Malam</span>
+        <h3>Kejar Kunang-Kunang</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Klik kunang-kunang bercahaya yang terbang! Skor: <strong id="firefly-score">0</strong></p>
+        <canvas id="firefly-canvas" class="game-canvas"></canvas>
+        <button class="btn-primary" style="width: 100%;" onclick="startFireflyGame()">Mulai Kejar Kunang-Kunang</button>
+      </div>
+    </section>
 
-            <div id="cloudStartOverlay" class="game-overlay">
-              <h3>Lompat Awan Malam</h3>
-              <p class="muted">Lompati awan malam yang meluncur ke arahmu. 3 kali tabrakan = Kalah.</p>
-              <button type="button" id="startCloudBtn" class="btn-primary">Start Game</button>
-            </div>
+    <!-- TAB 6: PROFIL & UPLOAD FOTO -->
+    <section id="tab-profil" class="tab-content hidden">
+      <div class="glass-card feature-box" style="max-width: 560px; margin: 0 auto;">
+        <span class="badge-tag">Personal Profile</span>
+        <h3 style="margin-bottom: 18px;">Profil & Data Diri</h3>
 
-            <div id="cloudOverOverlay" class="game-overlay hidden">
-              <h3 class="lose-title">Kamu Kalah!</h3>
-              <p class="muted">Skor Akhir: <strong id="cloudFinalScore">0</strong> • Best: <strong id="cloudOverBest">0</strong></p>
-              <button type="button" id="restartCloudBtn" class="btn-primary">Main Lagi</button>
-            </div>
-          </div>
-        </article>
+        <div class="avatar-upload-box">
+          <img id="profile-preview" class="avatar-preview-lg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Foto Profil">
+          <label class="btn-ghost" style="cursor: pointer;">
+            📸 Upload Foto Sendiri
+            <input type="file" id="avatar-file-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+          </label>
+        </div>
 
-        <!-- GAME 3: KUNANG-KUNANG TAMAN MALAM -->
-        <article class="card game-card" id="cardFireflyGame">
-          <div class="card-header">
-            <span class="badge">Tangkap Target</span>
-            <h2>Kunang-Kunang Taman Malam</h2>
-          </div>
-          <p class="muted">Kejar dan klik/sentuh kunang-kunang sebelum waktunya habis (25 detik per ronde).</p>
-          <div class="game-meta">
-            <span>Skor: <strong id="fireflyScore">0</strong> • Waktu: <strong id="fireflyTimeLeft">25</strong>s</span>
-            <button type="button" id="boostFireflyBtn" class="btn-secondary btn-sm">Ramaikan</button>
-          </div>
-          <div id="fireflyArena" class="firefly-arena" aria-label="Arena Kunang-Kunang">
-            <div id="fireflyStartOverlay" class="game-overlay">
-              <h3>Kunang-Kunang Taman Malam</h3>
-              <p class="muted">Kumpulkan cahaya kunang-kunang sebanyak mungkin dalam 25 detik.</p>
-              <button type="button" id="startFireflyBtn" class="btn-primary">Start Game</button>
-            </div>
+        <div class="input-group">
+          <label>Nama Lengkap / Panggilan</label>
+          <input type="text" id="prof-name" class="input-field" placeholder="Nama kamu">
+        </div>
 
-            <div id="fireflyOverOverlay" class="game-overlay hidden">
-              <h3>Waktu Habis!</h3>
-              <p class="muted">Skor Akhir: <strong id="fireflyFinalScore">0</strong> • Best: <strong id="fireflyOverBest">0</strong></p>
-              <button type="button" id="restartFireflyBtn" class="btn-primary">Main Lagi</button>
-            </div>
-          </div>
-        </article>
+        <div class="input-group">
+          <label>Metode Login Terhubung</label>
+          <input type="text" id="prof-method" class="input-field" readonly style="opacity: 0.75;">
+        </div>
 
-        <!-- GAME 4: POLA KONSTELASI MALAM -->
-        <article class="card game-card" id="cardConstellationGame">
-          <div class="card-header">
-            <span class="badge">Ingatan &amp; Ritme</span>
-            <h2>Pola Konstelasi Malam</h2>
-          </div>
-          <p class="muted">Perhatikan urutan cahaya pada 4 titik konstelasi, lalu tekan titik yang sama sesuai urutannya.</p>
-          <div class="game-meta">
-            <span>Ronde: <strong id="constellationRound">1</strong> • Skor: <strong id="constellationScore">0</strong></span>
-            <div class="btn-group-inline">
-              <button type="button" id="replayPatternBtn" class="btn-secondary btn-sm">Putar Pola</button>
-              <button type="button" id="endConstellationBtn" class="btn-secondary btn-sm">Akhiri</button>
-            </div>
-          </div>
-          <div class="constellation-wrap">
-            <div id="constellationGrid" class="constellation-grid" aria-label="Papan Konstelasi">
-              <button type="button" class="constellation-node" data-node="0">✦ Utara</button>
-              <button type="button" class="constellation-node" data-node="1">✧ Timur</button>
-              <button type="button" class="constellation-node" data-node="2">✩ Selatan</button>
-              <button type="button" class="constellation-node" data-node="3">✺ Barat</button>
-            </div>
+        <div class="input-group">
+          <label>Email / Nomor WhatsApp</label>
+          <input type="text" id="prof-contact" class="input-field" placeholder="Email atau No. WA">
+        </div>
 
-            <div id="constellationStartOverlay" class="game-overlay">
-              <h3>Pola Konstelasi Malam</h3>
-              <p class="muted">Hafalkan urutan titik cahaya lalu ulangi dengan tepat untuk naik ronde.</p>
-              <button type="button" id="startConstellationBtn" class="btn-primary">Start Game</button>
-            </div>
+        <div class="input-group">
+          <label>Bio Singkat / Status Malam Ini</label>
+          <textarea id="prof-bio" class="input-field" rows="2" placeholder="Lagi pengen tenang dan healing tipis-tipis..."></textarea>
+        </div>
 
-            <div id="constellationOverOverlay" class="game-overlay hidden">
-              <h3 class="lose-title">Ronde Berakhir</h3>
-              <p class="muted">Skor Akhir: <strong id="constellationFinalScore">0</strong> • Best: <strong id="constellationOverBest">0</strong></p>
-              <button type="button" id="restartConstellationBtn" class="btn-primary">Main Lagi</button>
-            </div>
-          </div>
-          <p id="constellationStatus" class="feedback-text"></p>
-        </article>
+        <button class="btn-primary" style="width: 100%; margin-top: 8px;" onclick="saveProfileData()">💾 Simpan Profil</button>
+        <p id="profile-save-msg" style="color: var(--accent-mint); font-size: 0.85rem; margin-top: 10px; text-align: center;"></p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Ruang Tenang &amp; Refleksi Malam — Dibuat untuk ketenangan, refleksi, dan pengingat kebaikan.</p>
-      <p class="footer-credit">Dibuat oleh <strong>M.IHTIZAN</strong> • Tanggal dibuat: <strong>27 November 2026</strong></p>
-    </div>
-  </footer>
+  <script>
+    /* ================= LIVE ANIMATED NIGHT SKY CANVAS ================= */
+    const skyCanvas = document.getElementById('night-sky-canvas');
+    const skyCtx = skyCanvas.getContext('2d');
+    let stars = [];
+    let shootingStars = [];
 
-  <script src="script.js"></script>
+    function resizeSky() {
+      skyCanvas.width = window.innerWidth;
+      skyCanvas.height = window.innerHeight;
+      stars = Array.from({ length: 110 }, () => ({
+        x: Math.random() * skyCanvas.width,
+        y: Math.random() * skyCanvas.height,
+        r: Math.random() * 1.8 + 0.4,
+        alpha: Math.random(),
+        speed: Math.random() * 0.015 + 0.004
+      }));
+    }
+    window.addEventListener('resize', resizeSky);
+    resizeSky();
+
+    function animateSky() {
+      skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+
+      // Twinkling stars
+      stars.forEach(s => {
+        s.alpha += s.speed;
+        if (s.alpha > 1 || s.alpha < 0.15) s.speed *= -1;
+        skyCtx.beginPath();
+        skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        skyCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+        skyCtx.fill();
+      });
+
+      // Occasional shooting star
+      if (Math.random() < 0.015 && shootingStars.length < 2) {
+        shootingStars.push({
+          x: Math.random() * skyCanvas.width * 0.8,
+          y: Math.random() * skyCanvas.height * 0.35,
+          len: Math.random() * 90 + 50,
+          vx: 8,
+          vy: 4.5,
+          life: 1
+        });
+      }
+
+      shootingStars.forEach((ss, idx) => {
+        ss.x += ss.vx;
+        ss.y += ss.vy;
+        ss.life -= 0.022;
+        const grad = skyCtx.createLinearGradient(ss.x, ss.y, ss.x - ss.len, ss.y - ss.len * 0.55);
+        grad.addColorStop(0, `rgba(34, 211, 238, ${ss.life})`);
+        grad.addColorStop(1, 'rgba(34, 211, 238, 0)');
+        skyCtx.strokeStyle = grad;
+        skyCtx.lineWidth = 2;
+        skyCtx.beginPath();
+        skyCtx.moveTo(ss.x, ss.y);
+        skyCtx.lineTo(ss.x - ss.len, ss.y - ss.len * 0.55);
+        skyCtx.stroke();
+        if (ss.life <= 0) shootingStars.splice(idx, 1);
+      });
+
+      requestAnimationFrame(animateSky);
+    }
+    animateSky();
+
+    /* ================= USER AUTH, WELCOME & PROFILE STATE ================= */
+    const DEFAULT_AVATAR = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80";
+    let userProfile = JSON.parse(localStorage.getItem('ruangTenangUser')) || null;
+
+    function switchLoginMethod(method, btn) {
+      document.querySelectorAll('.login-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      ['google', 'email', 'wa'].forEach(m => {
+        document.getElementById('method-' + m).classList.toggle('hidden', m !== method);
+      });
+      document.getElementById('login-error').textContent = '';
+    }
+
+    function handleLogin(provider) {
+      const nameInput = document.getElementById('login-name').value.trim();
+      let contact = '';
+      if (provider === 'Google') {
+        contact = document.getElementById('login-google-email').value.trim() || 'user@gmail.com';
+      } else if (provider === 'Email') {
+        contact = document.getElementById('login-email-addr').value.trim();
+        if (!contact) {
+          document.getElementById('login-error').textContent = 'Masukkan alamat email kamu dulu ya.';
+          return;
+        }
+      } else if (provider === 'WhatsApp') {
+        contact = document.getElementById('login-wa-num').value.trim();
+        if (!contact) {
+          document.getElementById('login-error').textContent = 'Masukkan nomor WhatsApp kamu dulu ya.';
+          return;
+        }
+      }
+
+      const finalName = nameInput || contact.split('@')[0] || 'Teman Malam';
+      userProfile = {
+        name: finalName,
+        provider: provider,
+        contact: contact,
+        bio: 'Menikmati ketenangan malam di Ruang Tenang ✨',
+        avatar: userProfile?.avatar || DEFAULT_AVATAR
+      };
+      localStorage.setItem('ruangTenangUser', JSON.stringify(userProfile));
+
+      // Show Living Character Welcome Screen
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('welcome-title').textContent = `Welcome, ${userProfile.name}! ✨`;
+      document.getElementById('welcome-sub').textContent = `Halo ${userProfile.name}, aku udah nungguin kamu! Berhasil masuk lewat ${provider}. Yuk istirahatkan pikiranmu sejenak malam ini.`;
+      document.getElementById('welcome-screen').classList.remove('hidden');
+    }
+
+    function enterMainApp() {
+      document.getElementById('welcome-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      syncProfileUI();
+      spawnBubbles();
+      initRipplePool();
+    }
+
+    function syncProfileUI() {
+      if (!userProfile) return;
+      document.getElementById('nav-username').textContent = userProfile.name;
+      document.getElementById('header-greeting').textContent = `Hai ${userProfile.name}, selamat beristirahat 🌙`;
+      document.getElementById('nav-avatar').src = userProfile.avatar || DEFAULT_AVATAR;
+      document.getElementById('profile-preview').src = userProfile.avatar || DEFAULT_AVATAR;
+      document.getElementById('prof-name').value = userProfile.name;
+      document.getElementById('prof-method').value = `Login via ${userProfile.provider}`;
+      document.getElementById('prof-contact').value = userProfile.contact;
+      document.getElementById('prof-bio').value = userProfile.bio || '';
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        userProfile.avatar = e.target.result;
+        document.getElementById('profile-preview').src = e.target.result;
+        document.getElementById('nav-avatar').src = e.target.result;
+        localStorage.setItem('ruangTenangUser', JSON.stringify(userProfile));
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileData() {
+      const newName = document.getElementById('prof-name').value.trim();
+      if (newName) userProfile.name = newName;
+      userProfile.contact = document.getElementById('prof-contact').value.trim();
+      userProfile.bio = document.getElementById('prof-bio').value.trim();
+      localStorage.setItem('ruangTenangUser', JSON.stringify(userProfile));
+      syncProfileUI();
+      const msg = document.getElementById('profile-save-msg');
+      msg.textContent = '✅ Profil dan foto berhasil disimpan!';
+      setTimeout(() => msg.textContent = '', 3000);
+    }
+
+    function logoutUser() {
+      localStorage.removeItem('ruangTenangUser');
+      location.reload();
+    }
+
+    // Auto-restore session if already logged in
+    if (userProfile) {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      syncProfileUI();
+    }
+
+    /* ================= NAVIGATION TABS ================= */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.nav-img-card').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      if (tabId === 'emosi') initRipplePool();
+    }
+
+    /* ================= MOOD & BREATHING 4-4-6 ================= */
+    function selectMood(mood, msg, btn) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('mood-affirmation').innerHTML = `<strong>${mood}:</strong> ${msg}`;
+    }
+
+    let breathTimer = null;
+    function startBreathing() {
+      stopBreathing();
+      const orb = document.getElementById('breath-orb');
+      function cycle() {
+        orb.textContent = 'Tarik (4s)';
+        orb.className = 'breath-orb inhale';
+        breathTimer = setTimeout(() => {
+          orb.textContent = 'Tahan (4s)';
+          orb.className = 'breath-orb hold';
+          breathTimer = setTimeout(() => {
+            orb.textContent = 'Hembus (6s)';
+            orb.className = 'breath-orb exhale';
+            breathTimer = setTimeout(cycle, 6000);
+          }, 4000);
+        }, 4000);
+      }
+      cycle();
+    }
+
+    function stopBreathing() {
+      clearTimeout(breathTimer);
+      const orb = document.getElementById('breath-orb');
+      orb.textContent = 'Siap';
+      orb.className = 'breath-orb';
+    }
+
+    /* ================= AMBIENT SOUND SYNTHESIZER ================= */
+    let audioCtx = null;
+    let activeNode = null;
+
+    function stopAmbient() {
+      if (activeNode) {
+        try { activeNode.stop(); } catch (e) {}
+        activeNode.disconnect();
+        activeNode = null;
+      }
+      document.getElementById('ambient-status').textContent = 'Status: Suara dimatikan';
+    }
+
+    function playAmbient(type) {
+      stopAmbient();
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const bufferSize = audioCtx.sampleRate * 2;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      noise.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      if (type === 'rain') {
+        filter.type = 'lowpass';
+        filter.frequency.value = 950;
+        gain.gain.value = 0.08;
+        document.getElementById('ambient-status').textContent = 'Status: Memutar Hujan Malam 🌧️';
+      } else if (type === 'wave') {
+        filter.type = 'lowpass';
+        filter.frequency.value = 380;
+        gain.gain.value = 0.14;
+        document.getElementById('ambient-status').textContent = 'Status: Memutar Ombak Pelan 🌊';
+      } else {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = 174;
+        gain.gain.value = 0.05;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        activeNode = osc;
+        document.getElementById('ambient-status').textContent = 'Status: Memutar Nada Hangat 174Hz 🌌';
+        return;
+      }
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      noise.start();
+      activeNode = noise;
+    }
+
+    /* ================= JOURNAL & GRATITUDE JAR ================= */
+    const prompts = [
+      "Apa yang berada di luar kendaliku hari ini, dan bagaimana aku bisa melepaskannya dengan ikhlas?",
+      "Satu hal kecil yang bikin aku tersenyum hari ini adalah...",
+      "Jika aku bisa memberi nasihat lembut ke diriku sendiri malam ini, apa yang akan kukatakan?"
+    ];
+    let promptIdx = 0;
+    function nextPrompt() {
+      promptIdx = (promptIdx + 1) % prompts.length;
+      document.getElementById('stoic-prompt').textContent = `"${prompts[promptIdx]}"`;
+    }
+
+    let journals = JSON.parse(localStorage.getItem('rtJournals') || '[]');
+    function renderJournals() {
+      const box = document.getElementById('journal-list');
+      box.innerHTML = journals.map(j => `<div class="saved-item"><small style="color:var(--accent-cyan)">${j.date}</small><p>${j.text}</p></div>`).join('');
+    }
+    function saveJournal() {
+      const val = document.getElementById('journal-input').value.trim();
+      if (!val) return;
+      journals.unshift({ date: new Date().toLocaleDateString('id-ID'), text: val });
+      localStorage.setItem('rtJournals', JSON.stringify(journals));
+      document.getElementById('journal-input').value = '';
+      renderJournals();
+    }
+    renderJournals();
+
+    let jarNotes = JSON.parse(localStorage.getItem('rtJar') || '["Masih diberi kesehatan dan waktu istirahat malam ini 🌙"]');
+    function addJarNote() {
+      const val = document.getElementById('jar-input').value.trim();
+      if (!val) return;
+      jarNotes.push(val);
+      localStorage.setItem('rtJar', JSON.stringify(jarNotes));
+      document.getElementById('jar-input').value = '';
+      document.getElementById('jar-highlight').textContent = `✨ Tersimpan! Total ${jarNotes.length} catatan di toples.`;
+    }
+    function pickRandomJar() {
+      const pick = jarNotes[Math.floor(Math.random() * jarNotes.length)];
+      document.getElementById('jar-highlight').innerHTML = `💛 <em>"${pick}"</em>`;
+    }
+
+    /* ================= FOCUS TIMER & ZIKIR ================= */
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+    function setTimer(mins) {
+      pauseTimer();
+      timerSeconds = mins * 60;
+      updateTimerUI();
+    }
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+        } else {
+          pauseTimer();
+        }
+      }, 1000);
+    }
+    function pauseTimer() { clearInterval(timerInterval); timerInterval = null; }
+    function resetTimer() { setTimer(25); }
+
+    let zikirVal = 0;
+    function incrementZikir() {
+      const target = Number(document.getElementById('zikir-select').value.split('|')[1]);
+      if (zikirVal < target) zikirVal++;
+      document.getElementById('zikir-count').textContent = `${zikirVal} / ${target}`;
+    }
+    function resetZikir() {
+      zikirVal = 0;
+      const target = Number(document.getElementById('zikir-select').value.split('|')[1]);
+      document.getElementById('zikir-count').textContent = `0 / ${target}`;
+    }
+
+    /* ================= VENT, BUBBLE POP & WATER RIPPLE ================= */
+    function shredStress() {
+      const input = document.getElementById('vent-input');
+      if (!input.value.trim()) return;
+      input.value = '';
+      document.getElementById('vent-response').innerHTML = '💥 <strong>Hancur jadi debu bintang!</strong> Beban pikiranmu barusan dilepaskan ke langit malam.';
+    }
+    function warmReply() {
+      const replies = [
+        "Kamu nggak sendirian kok. Pelan-pelan aja, satu langkah dalam satu waktu. 💜",
+        "Wajar banget merasa capek. Istirahatkan hatimu malam ini ya, besok kita mulai lagi dengan energi baru. ✨"
+      ];
+      document.getElementById('vent-response').textContent = replies[Math.floor(Math.random() * replies.length)];
+    }
+
+    let poppedCount = 0;
+    const worries = ['Cemas', 'Overthinking', 'Capek', 'Beban Tugas', 'Insecurity', 'Stress', 'Ragu'];
+    function spawnBubbles() {
+      const arena = document.getElementById('bubble-arena');
+      arena.innerHTML = '';
+      worries.forEach(w => {
+        const b = document.createElement('button');
+        b.className = 'stress-bubble';
+        b.textContent = w;
+        b.onclick = () => {
+          b.remove();
+          poppedCount++;
+          document.getElementById('pop-counter').textContent = poppedCount;
+        };
+        arena.appendChild(b);
+      });
+    }
+
+    function initRipplePool() {
+      const canvas = document.getElementById('ripple-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth || 400;
+      canvas.height = 200;
+      let ripples = [];
+
+      canvas.onclick = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        ripples.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, r: 4, alpha: 1 });
+      };
+
+      function drawRipples() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ripples.forEach((rp, i) => {
+          rp.r += 1.8;
+          rp.alpha -= 0.015;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(34, 211, 238, ${rp.alpha})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          if (rp.alpha <= 0) ripples.splice(i, 1);
+        });
+        requestAnimationFrame(drawRipples);
+      }
+      drawRipples();
+    }
+
+    /* ================= MINI GAMES ================= */
+    let starGameRunning = false;
+    function startStarGame() {
+      const canvas = document.getElementById('star-game-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth || 400;
+      canvas.height = 240;
+      let basketX = canvas.width / 2;
+      let score = 0;
+      let falling = [{ x: Math.random() * (canvas.width - 20) + 10, y: 0, vy: 2.6 }];
+      starGameRunning = true;
+
+      canvas.onmousemove = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        basketX = e.clientX - rect.left;
+      };
+      canvas.ontouchmove = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        basketX = e.touches[0].clientX - rect.left;
+      };
+
+      function loop() {
+        if (!starGameRunning) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (Math.random() < 0.03) falling.push({ x: Math.random() * (canvas.width - 20) + 10, y: 0, vy: 2.5 + Math.random() * 1.5 });
+
+        // Draw Lantern Catcher
+        ctx.fillStyle = '#22d3ee';
+        ctx.beginPath();
+        ctx.roundRect(basketX - 32, canvas.height - 22, 64, 12, 6);
+        ctx.fill();
+
+        falling.forEach((st, i) => {
+          st.y += st.vy;
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (st.y > canvas.height - 26 && Math.abs(st.x - basketX) < 38) {
+            score++;
+            document.getElementById('star-score').textContent = score;
+            falling.splice(i, 1);
+          } else if (st.y > canvas.height) {
+            falling.splice(i, 1);
+          }
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    let fireflyRunning = false;
+    function startFireflyGame() {
+      const canvas = document.getElementById('firefly-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth || 400;
+      canvas.height = 240;
+      let score = 0;
+      let flies = Array.from({ length: 6 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 2.5,
+        vy: (Math.random() - 0.5) * 2.5
+      }));
+      fireflyRunning = true;
+
+      canvas.onclick = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        flies.forEach(f => {
+          if (Math.hypot(f.x - mx, f.y - my) < 26) {
+            score++;
+            document.getElementById('firefly-score').textContent = score;
+            f.x = Math.random() * canvas.width;
+            f.y = Math.random() * canvas.height;
+          }
+        });
+      };
+
+      function loop() {
+        if (!fireflyRunning) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        flies.forEach(f => {
+          f.x += f.vx;
+          f.y += f.vy;
+          if (f.x < 10 || f.x > canvas.width - 10) f.vx *= -1;
+          if (f.y < 10 || f.y > canvas.height - 10) f.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, 8, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.9)';
+          ctx.shadowBlur = 15;
+          ctx.shadowColor = '#34d399';
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // Initialize default interactive elements on load
+    window.addEventListener('DOMContentLoaded', () => {
+      spawnBubbles();
+      initRipplePool();
+    });
+  </script>
 </body>
 </html>
